@@ -1,0 +1,3356 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2563eb" />
+<title>دستیار — اپلیکیشن هوشمند شخصی و سازمانی</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#8b6bff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="دستیار" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<meta name="description" content="دستیار هوشمند فارسی: ثبت کارها، دسته‌بندی خودکار، گزارش روزانه، مدیریت چرخه (برای بانوان) و اشتراک ماهانه." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563eb'/%3E%3Crect x='7' y='10' width='18' height='14' rx='6' fill='%23fff'/%3E%3Crect x='11' y='14' width='3.4' height='6.4' rx='1.7' fill='%232563eb'/%3E%3Crect x='17.6' y='14' width='3.4' height='6.4' rx='1.7' fill='%232563eb'/%3E%3C/svg%3E" />
+<style>
+/* ===================== TOKENS ===================== */
+:root{
+  --paper:#f6f8fc; --paper-2:#eef2f9; --card:#ffffff; --card-2:#fafbfe;
+  --line:#e2e8f2; --line-2:#cfd8e8;
+  --ink:#0d1220; --ink-2:#39445a; --ink-3:#6b7688; --muted:#8d97a8;
+  --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#e8effe; --accent-line:#bcd2fb;
+  --accent-ink:#ffffff;
+  --ok:#0f9d63; --ok-soft:#e7f6ef; --warn:#b7791f; --warn-soft:#fdf4e3; --crit:#c0392b; --crit-soft:#fdecea;
+  --shell-1:#ffffff; --shell-2:#e6ebf5; --shell-line:#d3dbe9;
+  --screen-1:#0c1322; --screen-2:#060a12; --eye:#3f6fff; --eye-soft:#9db6ff;
+  --bow:#ff8fb1; --bow-2:#ff6f9c;
+  --r-sm:9px; --r-md:13px; --r-lg:18px; --r-xl:24px; --r-full:999px;
+  --sh-1:0 1px 2px rgba(13,18,32,.05), 0 1px 3px rgba(13,18,32,.04);
+  --sh-2:0 10px 28px -16px rgba(13,18,32,.26), 0 2px 8px rgba(13,18,32,.05);
+  --sh-3:0 28px 70px -30px rgba(13,18,32,.45);
+  --font:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+/* نسخه زنانه — پاستیلی */
+html:not(.dark) body[data-gender="female"]{
+  --paper:#fdf7fa; --paper-2:#fbeef4; --card:#ffffff; --card-2:#fffafd;
+  --line:#f2e2ea; --line-2:#e6cdd9;
+  --ink:#2a1b22; --ink-2:#5a4450; --ink-3:#8a7080; --muted:#a892a0;
+  --accent:#e0568b; --accent-2:#c7457a; --accent-soft:#fdeaf2; --accent-line:#f6c7db;
+  --shell-1:#ffffff; --shell-2:#f7e9f0; --shell-line:#efd4e0;
+  --eye:#ff6fa5; --eye-soft:#ffc0d8;
+}
+html.dark{color-scheme:dark;
+  --paper:#0b0d12; --paper-2:#11141b; --card:#141822; --card-2:#181d28;
+  --line:#242a36; --line-2:#333a49;
+  --ink:#f2f5fa; --ink-2:#c4cbd8; --ink-3:#98a1b1; --muted:#77808f;
+  --accent:#7ea2ff; --accent-2:#9db8ff; --accent-soft:#17203a; --accent-line:#2f3f66; --accent-ink:#0b0d12;
+  --ok:#3ecf8e; --ok-soft:#12241c; --warn:#e0a03c; --warn-soft:#241c10; --crit:#e2686a; --crit-soft:#261416;
+  --shell-1:#252b36; --shell-2:#151a22; --shell-line:#343b48;
+  --screen-1:#0b1120; --screen-2:#05070d; --eye:#7ea2ff; --eye-soft:#c3d2ff;
+  --bow:#ff9ec0; --bow-2:#ff7aa8;
+  --sh-1:0 1px 2px rgba(0,0,0,.5);
+  --sh-2:0 14px 34px -20px rgba(0,0,0,.85);
+  --sh-3:0 30px 80px -34px rgba(0,0,0,.9);
+}
+html.dark body[data-gender="female"]{
+  --paper:#0e0a0d; --paper-2:#151017; --card:#171219; --card-2:#1c161d;
+  --line:#2a2130; --line-2:#3a2f42;
+  --ink:#f7f1f5; --ink-2:#d0c3cc; --ink-3:#a498a2; --muted:#8a7b86;
+  --accent:#ff9ec0; --accent-2:#ffb3cd; --accent-soft:#2a1622; --accent-line:#5a2c42; --accent-ink:#140a10;
+  --ok:#3ecf8e; --ok-soft:#12241c; --warn:#e0a03c; --warn-soft:#241c10; --crit:#e2686a; --crit-soft:#261416;
+  --shell-1:#2a2229; --shell-2:#191320; --shell-line:#3b3040;
+  --eye:#ff9ec0; --eye-soft:#ffd6e5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.9;
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:var(--accent-soft);color:var(--accent)}
+.hide{display:none !important}
+
+/* ===================== LAYOUT ===================== */
+.app{max-width:1180px;margin:0 auto;padding:0 16px 96px}
+@media(min-width:900px){.app{padding-bottom:32px}}
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  height:58px;padding:0 16px;margin:0 -16px 14px;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand .mk{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:0 0 auto}
+.brand .mk svg{width:16px;height:16px;fill:#fff}
+.brand b{font-size:13.5px;font-weight:650;white-space:nowrap}
+.brand span{display:block;font-size:10px;color:var(--muted);margin-top:-3px;white-space:nowrap}
+.grow{flex:1}
+.iconbtn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;position:relative;
+  border:1px solid transparent;color:var(--ink-2)}
+.iconbtn:hover{background:var(--paper-2);border-color:var(--line)}
+.iconbtn .pip{position:absolute;top:6px;inset-inline-end:7px;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 2px var(--paper)}
+.chip-status{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-full);
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-size:11px;white-space:nowrap}
+.chip-status.pro{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent);color:var(--ok)}
+
+.nav{position:fixed;inset-inline:0;bottom:0;z-index:45;display:flex;justify-content:space-around;
+  background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{height:0;display:none}
+
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);
+  padding:5px 8px;border-radius:12px;min-width:60px}
+.nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+.nav svg{width:19px;height:19px}
+.nav button[hidden],.switch[hidden]{display:none!important}
+@media(min-width:900px){
+  .nav{position:static;justify-content:flex-start;gap:6px;background:none;border:none;padding:0 0 14px;backdrop-filter:none}
+  .nav button{flex-direction:row;gap:7px;font-size:12.5px;padding:8px 13px;min-width:0}
+  .nav svg{width:16px;height:16px}
+}
+.view{animation:fade .22s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ===================== CARDS / GENERIC ===================== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh-1)}
+.card + .card{margin-top:12px}
+.grid{display:grid;gap:12px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+h1,h2,h3,h4{margin:0}
+.h-title{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.h-sub{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.sec-h{display:flex;align-items:center;gap:8px;margin:18px 0 10px}
+.sec-h h2{font-size:13.5px;font-weight:640}
+.sec-h .more{margin-inline-start:auto;font-size:11.5px;color:var(--accent)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px;
+  border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:550;
+  transition:all .18s var(--ease)}
+.btn:hover{border-color:var(--accent-line);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:var(--sh-2)}
+.btn.primary:hover{opacity:.94;color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--crit);border-color:color-mix(in srgb,var(--crit) 30%,transparent)}
+.btn.lg{height:46px;font-size:14px;border-radius:13px;padding:0 22px}
+.btn.sm{height:30px;font-size:11.5px;padding:0 11px;border-radius:9px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.field{display:block;margin-top:12px}
+.field > span{display:block;font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.inp{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  padding:0 13px;font-size:13.5px;color:var(--ink);outline:none;transition:all .18s var(--ease)}
+.inp:focus{border-color:var(--accent-line);box-shadow:0 0 0 4px var(--accent-soft)}
+select.inp{appearance:none;background-image:none}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--r-full);
+  font-size:10.5px;border:1px solid var(--line);color:var(--ink-3);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 26%,transparent)}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 26%,transparent)}
+.pill.crit{background:var(--crit-soft);color:var(--crit);border-color:color-mix(in srgb,var(--crit) 26%,transparent)}
+.pill.acc{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:12.5px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.kv:last-child{border-bottom:none}
+.kv b{font-weight:600;color:var(--ink)}
+.muted{color:var(--muted);font-size:11.5px;line-height:1.9}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* ===================== ASSISTANT HERO ===================== */
+.hero{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:22px;box-shadow:var(--sh-2);display:grid;gap:18px;grid-template-columns:1fr;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(72% 92% at 82% 0%, var(--accent-soft), transparent 60%);opacity:.9}
+.hero > *{position:relative}
+@media(min-width:820px){.hero{grid-template-columns:230px 1fr;gap:26px;padding:26px}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:9px}
+.face{width:190px;height:198px;overflow:visible;direction:ltr}
+@media(min-width:820px){.face{width:210px;height:218px}}
+.face .shell{fill:url(#shellGrad);stroke:var(--shell-line);stroke-width:1.4}
+.face .screen{fill:url(#screenGrad);stroke:color-mix(in srgb,var(--eye) 22%,transparent);stroke-width:1.2}
+.face .ear{fill:url(#shellGrad);stroke:var(--shell-line);stroke-width:1.2}
+.face .eye{fill:var(--eye)}
+.face .eye-halo{fill:var(--eye);opacity:.2;filter:url(#glow)}
+.face .ring{fill:none;stroke:var(--eye);stroke-width:1.6;opacity:0;transform-origin:120px 123px}
+.face .dot{fill:var(--eye);opacity:0}
+.face .listen-eye{opacity:0;fill:var(--eye);transform-box:fill-box;transform-origin:center}
+.face .wave rect{fill:var(--eye)}
+.face .spark{opacity:0;fill:var(--eye-soft)}
+.face .bow{display:none}
+body[data-gender="female"] .face .bow{display:block}
+.breathe{transform-origin:120px 210px;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blinkEyes 6s infinite var(--ease)}
+@keyframes blinkEyes{0%,93%,100%{transform:scaleY(1)}95%,96.5%{transform:scaleY(.12)}}
+.face[data-state="listening"] .eyes{opacity:0}
+.face[data-state="listening"] .listen-eye{opacity:1;animation:pulseDot 1.5s ease-in-out infinite}
+.face[data-state="listening"] .ring{opacity:.4;animation:ripple 2.2s ease-out infinite}
+.face[data-state="listening"] .ring.r2{animation-delay:.7s}
+.face[data-state="listening"] .ring.r3{animation-delay:1.4s}
+@keyframes ripple{0%{transform:scale(.9);opacity:.42}100%{transform:scale(1.3);opacity:0}}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:1}}
+.face[data-state="thinking"] .eyes{transform:scaleY(.55)}
+.face[data-state="thinking"] .dot{animation:think 1.5s ease-in-out infinite}
+.face[data-state="thinking"] .dot.d2{animation-delay:.16s}
+.face[data-state="thinking"] .dot.d3{animation-delay:.32s}
+@keyframes think{0%,100%{opacity:.12;transform:translateY(0)}42%{opacity:1;transform:translateY(-3px)}}
+.face[data-state="speaking"] .eye-halo{animation:haloPulse .9s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{opacity:.14}50%{opacity:.4}}
+.face[data-state="notifying"] .spark{opacity:1;animation:sparkPulse 1.6s ease-in-out infinite}
+.face[data-state="notifying"] .ring{opacity:.5;animation:ripple 1.9s ease-out infinite}
+@keyframes sparkPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+.face[data-state="error"] .eye{fill:var(--warn)}
+.face[data-state="error"] .eyes{transform:scaleY(.7) rotate(-6deg)}
+.state-chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--r-full);
+  background:var(--paper-2);border:1px solid var(--line);font-size:10.5px;color:var(--ink-3)}
+.state-chip i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.state-chip[data-s="listening"] i,.state-chip[data-s="speaking"] i{background:var(--accent);animation:pipPulse 1.2s infinite}
+.state-chip[data-s="thinking"] i{background:var(--warn);animation:pipPulse 1.2s infinite}
+@keyframes pipPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-main{text-align:center}
+@media(min-width:820px){.hero-main{text-align:start}}
+.greet{font-size:11.5px;color:var(--ink-3)}
+.hero-title{font-size:clamp(17px,2.2vw,22px);font-weight:640;line-height:1.55;margin:4px 0 0;text-wrap:balance}
+.hero-title em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:12.5px;color:var(--ink-3);margin:6px 0 0}
+.talk{margin-top:14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card-2);
+  padding:11px;max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:8px;text-align:start}
+.msg{display:flex;gap:8px;font-size:12.5px;line-height:1.85;animation:fade .25s var(--ease) both}
+.msg .who{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:8.5px;
+  font-weight:700;background:var(--accent);color:var(--accent-ink);margin-top:2px}
+.msg.u .who{background:var(--paper-2);color:var(--ink-3);border:1px solid var(--line)}
+.msg p{margin:0}
+.msg .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.composer{display:flex;gap:7px;align-items:center;margin-top:10px;
+  border:1px solid var(--line);border-radius:var(--r-full);padding:5px 6px 5px 12px;background:var(--card)}
+.composer:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 4px var(--accent-soft)}
+.composer input{flex:1;min-width:0;border:none;outline:none;background:none;font-size:13px;padding:7px 0}
+.rnd{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);flex:0 0 auto}
+.rnd:hover{border-color:var(--line-2)}
+.rnd.mic[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rnd.send{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;justify-content:center}
+@media(min-width:820px){.sugg{justify-content:flex-start}}
+.sugg button{height:27px;padding:0 10px;border-radius:var(--r-full);border:1px solid var(--line);
+  background:var(--card);font-size:11px;color:var(--ink-2)}
+.sugg button:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+
+/* ===================== LISTS ===================== */
+.task{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:none}
+.task .box{width:18px;height:18px;border-radius:6px;border:1.6px solid var(--line-2);flex:0 0 auto;margin-top:3px;
+  display:grid;place-items:center;color:transparent;transition:all .16s var(--ease)}
+.task[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.task[aria-checked="true"] .t-t{color:var(--muted);text-decoration:line-through}
+.task .t-t{font-size:12.5px;line-height:1.75}
+.task .t-m{display:flex;gap:6px;align-items:center;margin-top:3px;flex-wrap:wrap}
+.task .del{display:grid;place-items:center;width:26px;height:26px;flex:0 0 auto;color:var(--muted);border-radius:8px;border:1px solid transparent;opacity:.6;line-height:1;margin-top:1px}
+.task:hover .del,.task .del:focus-visible{opacity:1;border-color:var(--line);background:var(--crit-soft);color:var(--crit)}
+.task .del:hover{background:var(--crit-soft);color:var(--crit)}
+.two{display:flex;align-items:center;gap:8px}
+.two input[type=text]{flex:1;min-width:0}
+.progress{height:5px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s var(--ease)}
+
+/* calendar */
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cal-head b{font-size:13px;flex:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:480px;margin-inline:auto}
+.cal .wd{text-align:center;font-size:10px;color:var(--muted);padding:4px 0}
+.cal .d{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:11.5px;color:var(--ink-2);
+  border:1px solid transparent;position:relative;background:var(--card-2)}
+.cal .d.empty{background:none;border:none}
+.cal .d.today{border-color:var(--accent);color:var(--accent);font-weight:700}
+.cal .d.period{background:var(--crit-soft);color:var(--crit)}
+.cal .d.predicted{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.cal .d.ovu{border-color:var(--ok);color:var(--ok)}
+.cal .d .dotm{position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ===================== ONBOARDING / MODAL ===================== */
+.overlay{position:fixed;inset:0;z-index:100;background:var(--paper);overflow:auto;padding:22px 16px 40px}
+.overlay[hidden]{display:none}
+.ob-wrap{max-width:560px;margin:0 auto}
+.ob-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.ob-bar{flex:1;height:6px;border-radius:99px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line)}
+.ob-bar i{display:block;height:100%;background:var(--accent);transition:width .35s var(--ease)}
+.ob-step{font-size:11px;color:var(--muted);white-space:nowrap}
+.ob-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px;box-shadow:var(--sh-2)}
+.ob-card h2{font-size:18px;font-weight:650;line-height:1.6}
+.ob-card p.lead{font-size:12.5px;color:var(--ink-3);margin:6px 0 0}
+.choices{display:grid;gap:8px;margin-top:14px}
+@media(min-width:560px){.choices.two-col{grid-template-columns:1fr 1fr}}
+.choice{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);
+  border-radius:var(--r-md);background:var(--card);text-align:start;transition:all .16s var(--ease)}
+.choice:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+.choice .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper-2);
+  color:var(--accent);flex:0 0 auto}
+.choice b{display:block;font-size:12.5px;font-weight:600}
+.choice span{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px;line-height:1.6}
+.ob-foot{display:flex;gap:9px;margin-top:20px;align-items:center}
+.ob-foot .grow{flex:1}
+.switch{width:42px;height:24px;border-radius:99px;background:var(--line-2);position:relative;flex:0 0 auto;transition:background .2s var(--ease)}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
+.switch[aria-checked="true"]{background:var(--accent)}
+.switch[aria-checked="true"]::after{transform:translateX(-18px)}
+html[dir="ltr"] .switch[aria-checked="true"]::after{transform:translateX(18px)}
+.switch-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.switch-row:last-child{border-bottom:none}
+.switch-row .t{flex:1}
+.switch-row b{display:block;font-size:12.5px;font-weight:550}
+.switch-row span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.7}
+
+/* ===================== TOASTS ===================== */
+.toasts{position:fixed;inset-inline:0;bottom:78px;z-index:120;display:flex;flex-direction:column;align-items:center;
+  gap:8px;pointer-events:none;padding:0 14px}
+@media(min-width:900px){.toasts{bottom:24px}}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:520px;background:var(--ink);color:var(--paper);
+  border-radius:12px;padding:10px 14px;font-size:12px;box-shadow:var(--sh-3);animation:toastIn .26s var(--ease) both}
+html.dark .toast{background:var(--card);color:var(--ink);border:1px solid var(--line-2)}
+.toast.ok{background:var(--ok);color:#fff}
+.toast.warn{background:var(--warn);color:#fff}
+.toast.err{background:var(--crit);color:#fff}
+.toast.out{animation:toastOut .2s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:110;background:color-mix(in srgb,var(--ink) 42%,transparent);
+  backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-card{width:min(540px,100%);max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-xl);box-shadow:var(--sh-3);animation:fade .2s var(--ease) both}
+.modal-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--card);z-index:2}
+.modal-h h3{font-size:14px;font-weight:640;flex:1}
+.modal-b{padding:16px;font-size:12.5px;line-height:1.95}
+
+/* subscription */
+.price-hero{background:linear-gradient(160deg,var(--accent-soft),var(--card));border:1px solid var(--accent-line);
+  border-radius:var(--r-xl);padding:20px;text-align:center}
+.price-old{font-size:13px;color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--crit)}
+.price-now{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--accent);line-height:1.2}
+.price-now small{font-size:13px;font-weight:500;color:var(--ink-3)}
+.badge-off{display:inline-flex;align-items:center;gap:5px;background:var(--crit);color:#fff;font-size:10.5px;
+  border-radius:var(--r-full);padding:2px 9px}
+.plan{border:1px solid var(--line);border-radius:var(--r-md);padding:13px;cursor:pointer;transition:all .16s var(--ease)}
+.plan[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+.plan b{font-size:13px}
+.plan .pr{font-size:15px;font-weight:650;margin-top:4px}
+.feature-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
+.feature-list li{display:flex;gap:8px;font-size:12px;color:var(--ink-2);direction:rtl;text-align:start}
+.feature-list svg{flex:0 0 auto;color:var(--ok);margin-top:3px}
+@media(max-width:460px){
+  .nav{justify-content:flex-start;gap:2px}
+  .nav button{flex:1 0 auto;min-width:0;padding:5px 5px;font-size:9.5px;gap:2px}
+  .nav svg{width:17px;height:17px}
+}
+/* پریود */
+.cycle-ring{display:grid;place-items:center;gap:6px}
+.cycle-num{font-size:30px;font-weight:700;color:var(--crit);line-height:1}
+.phase-card{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;background:var(--card-2)}
+.sym-grid{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sym{height:28px;padding:0 10px;border-radius:var(--r-full);border:1px solid var(--line);background:var(--card);font-size:11px;color:var(--ink-2)}
+.sym[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ==========================================================================
+   لایه طراحی نسخه ۲ — پاستیلی/نرم (الهام از داشبوردهای حرفه‌ای)
+   ========================================================================== */
+:root{
+  --paper:#f4f2fb; --paper-2:#ece8f9; --card:#ffffff; --card-2:#faf8ff;
+  --line:#ece6f7; --line-2:#dbd3ee;
+  --ink:#221b3a; --ink-2:#4a4166; --ink-3:#7a7391; --muted:#9d96b0;
+  --accent:#7c5cff; --accent-2:#6746ef; --accent-soft:#efe9ff; --accent-line:#dbcdff; --accent-ink:#fff;
+  --ok:#2fae7e; --ok-soft:#e6f7f0; --warn:#c08a2a; --warn-soft:#fdf3e0; --crit:#d9534f; --crit-soft:#fdeceb;
+  --r-sm:11px; --r-md:15px; --r-lg:22px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(52,36,110,.05);
+  --sh-2:0 12px 34px -22px rgba(52,36,110,.42), 0 2px 8px rgba(52,36,110,.04);
+  --sh-3:0 30px 80px -40px rgba(52,36,110,.55);
+  --grad:linear-gradient(135deg,#8b6bff,#6f4bf0 60%,#9a7bff);
+}
+html:not(.dark) body[data-gender="female"]{
+  --paper:#fdf5fb; --paper-2:#fbe9f4; --card:#ffffff; --card-2:#fffbfe;
+  --line:#f4e3ee; --line-2:#ecd2e1;
+  --ink:#2c1d29; --ink-2:#5b4553; --ink-3:#8b7285; --muted:#ab93a1;
+  --accent:#d9629b; --accent-2:#c14a86; --accent-soft:#fdeaf4; --accent-line:#f8cede; --accent-ink:#fff;
+  --shell-1:#ffffff; --shell-2:#fbeef6; --shell-line:#f3d9e6;
+  --grad:linear-gradient(135deg,#f58fbd,#e268a4 60%,#f7a8c9);
+}
+html.dark{
+  --paper:#0f0d18; --paper-2:#161320; --card:#191524; --card-2:#1e1a2b;
+  --line:#282238; --line-2:#372f4b;
+  --ink:#f4f1ff; --ink-2:#cfc8e3; --ink-3:#a49bba; --muted:#817a95;
+  --accent:#a48cff; --accent-2:#bda9ff; --accent-soft:#231c3c; --accent-line:#3d3163; --accent-ink:#100c1c;
+  --ok:#4bd6a2; --ok-soft:#12251e; --warn:#e3ab4c; --warn-soft:#241d10; --crit:#ea726d; --crit-soft:#2a1616;
+  --shell-1:#2a2438; --shell-2:#191422; --shell-line:#3a3350;
+  --sh-2:0 16px 40px -24px rgba(0,0,0,.9);
+  --grad:linear-gradient(135deg,#3a2f66,#4b3a86 60%,#3a2f66);
+}
+html.dark body[data-gender="female"]{
+  --paper:#120d14; --paper-2:#1a131c; --card:#1c1520; --card-2:#221a27;
+  --line:#2c2231; --line-2:#3d2f42;
+  --accent:#ff9ec0; --accent-2:#ffb3cd; --accent-soft:#2a1622; --accent-line:#5a2c42; --accent-ink:#140a10;
+  --grad:linear-gradient(135deg,#7b3557,#9c4468 60%,#7b3557);
+}
+body{
+  background:
+    radial-gradient(1100px 520px at 100% -8%, color-mix(in srgb,var(--accent) 14%,transparent) 0%, transparent 60%),
+    radial-gradient(900px 480px at -8% 108%, color-mix(in srgb,#ff9ec7 13%,transparent) 0%, transparent 58%),
+    var(--paper);
+  background-attachment:fixed;
+}
+.card{border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--sh-2);background:var(--card)}
+.btn{border-radius:13px;font-weight:600}
+.btn.primary{background:var(--grad);border:none;color:#fff;box-shadow:0 12px 24px -14px color-mix(in srgb,var(--accent) 90%,transparent)}
+.btn.primary:hover{filter:brightness(1.04)}
+.btn.ghost{background:var(--card-2)}
+.h-title{font-size:23px;font-weight:750;letter-spacing:-.2px}
+.h-sub{font-size:12.5px;color:var(--ink-3)}
+.inp,select.inp,textarea.inp{border-radius:13px;background:var(--card-2);border:1px solid var(--line-2);padding:11px 13px}
+.inp:focus,select.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);background:var(--card)}
+.chip-status{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:999px;font-weight:700}
+.pill{border-radius:999px;font-weight:600}
+
+/* ---------- shell / sidebar ---------- */
+.side-only{display:none}
+@media(min-width:1024px){
+  .app{display:grid;grid-template-columns:268px minmax(0,1fr);grid-template-rows:auto 1fr;
+       gap:16px 20px;max-width:1480px;margin:0 auto;padding:18px 22px 40px;align-items:start}
+  .app > .topbar{grid-column:2;grid-row:1}
+  .app > .side{grid-column:1;grid-row:1/3}
+  .app > #view{grid-column:2;grid-row:2}
+  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:18px;
+        height:calc(100vh - 36px);background:var(--card);border:1px solid var(--line);
+        border-radius:var(--r-xl);padding:16px;box-shadow:var(--sh-2);overflow:auto}
+  .side-only{display:block}
+  .side-brand{display:flex;align-items:center;gap:11px;padding:4px 4px 12px;border-bottom:1px solid var(--line)}
+  .side-brand .av{width:42px;height:42px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;flex:0 0 auto;box-shadow:inset 0 -6px 14px rgba(0,0,0,.05)}
+  .side-brand b{display:block;font-size:14px;line-height:1.6}
+  .side-brand span{display:block;font-size:11px;color:var(--ink-3)}
+  .nav{position:static;flex-direction:column;align-items:stretch;justify-content:flex-start;
+       gap:4px;background:none;border:none;padding:0;backdrop-filter:none;overflow:visible;flex:1}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:11px;font-size:13px;font-weight:550;
+       padding:11px 12px;border-radius:14px;min-width:0;color:var(--ink-2)}
+  .nav button svg{width:19px;height:19px;flex:0 0 auto}
+  .nav button:hover{background:var(--accent-soft);color:var(--accent)}
+  .nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:700;
+       box-shadow:inset 0 0 0 1px var(--accent-line)}
+  .nav button[aria-current="page"] svg{color:var(--accent)}
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .upsell{background:var(--grad);border-radius:20px;padding:14px;color:#fff;box-shadow:0 18px 34px -22px var(--accent)}
+  .upsell b{display:block;font-size:12.5px}
+  .upsell span{display:block;font-size:10.5px;opacity:.85;margin-top:2px;line-height:1.7}
+  .upsell .btn{background:#fff;color:var(--accent-2);width:100%;margin-top:9px;font-size:11.5px;height:34px;box-shadow:none}
+  .userchip{display:flex;align-items:center;gap:10px;width:100%;padding:9px;border-radius:16px;
+       background:var(--card-2);border:1px solid var(--line);text-align:start}
+  .userchip .av{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+       display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+  .userchip b{display:block;font-size:12px;line-height:1.5}
+  .userchip span{display:block;font-size:10.5px;color:var(--ink-3)}
+  .topbar{border:none;background:none;backdrop-filter:none;padding:2px 2px 0}
+  .topbar .brand{display:none}
+  .topbar .iconbtn{width:38px;height:38px;border-radius:13px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1)}
+}
+@media(min-width:1024px){ .app{padding-bottom:24px} #view{padding-bottom:40px} }
+
+/* ---------- hero دعوت‌کننده ---------- */
+.hero{display:grid;grid-template-columns:1fr;gap:16px;border:none;background:none;padding:0;box-shadow:none}
+.card.hero2{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:22px 22px 20px;
+  background:linear-gradient(140deg,var(--accent-soft) 0%, var(--card) 58%);border:1px solid var(--line);box-shadow:var(--sh-2)}
+.hero2::after{content:"";position:absolute;inset-inline-end:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, color-mix(in srgb,var(--accent) 26%,transparent), transparent 62%);filter:blur(6px);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:14px;position:relative;z-index:1}
+@media(min-width:720px){ .hero-inner{grid-template-columns:1fr auto;align-items:center} }
+.hero-title{font-size:21px;font-weight:750;line-height:1.55;margin:6px 0 0;letter-spacing:-.2px}
+@media(min-width:720px){ .hero-title{font-size:25px} }
+.hero-title em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:12.5px;color:var(--ink-3);margin:8px 0 0;max-width:52ch}
+.greet{font-size:11.5px;color:var(--ink-3)}
+.stage{display:grid;place-items:center;gap:8px;min-width:210px;position:relative}
+.stage .face{width:196px;height:204px;position:relative;z-index:1;filter:drop-shadow(0 18px 26px rgba(60,30,90,.16))}
+.stage::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;top:2px;
+  background:radial-gradient(circle at 50% 45%, #fff 0%, color-mix(in srgb,var(--accent) 16%,transparent) 70%, transparent 72%);filter:blur(2px)}
+.state-chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+  font-size:10.5px;color:var(--ink-3);display:inline-flex;align-items:center;gap:6px;box-shadow:var(--sh-1)}
+.state-chip i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+.state-chip[data-s="listening"] i{background:var(--accent);animation:pulseDot 1s infinite}
+.state-chip[data-s="thinking"] i{background:var(--warn);animation:pulseDot 1.2s infinite}
+.state-chip[data-s="speaking"] i{background:var(--ok);animation:pulseDot .8s infinite}
+
+/* ---------- کاشی‌های آماری ---------- */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
+@media(min-width:900px){ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.tile{border-radius:20px;padding:15px 15px 13px;border:1px solid transparent;background:var(--tile-bg,var(--card));text-align:start;
+  box-shadow:var(--sh-1);position:relative;overflow:hidden;transition:transform .18s var(--ease)}
+.tile:hover{transform:translateY(-2px)}
+.tile .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#ffffffd9;color:var(--tile-ink,var(--accent));margin-bottom:2px;box-shadow:0 6px 14px -10px rgba(40,20,80,.5)}
+html.dark .tile .ic{background:#ffffff14}
+.tile b{display:block;font-size:23px;font-weight:800;line-height:1.25;letter-spacing:-.5px;margin-top:2px}
+.tile .lb{display:block;font-size:11.5px;color:var(--ink-2);margin-top:0}
+.tile .tr{display:block;font-size:10.5px;color:var(--ink-3);margin-top:6px}
+.tile.c1{--tile-bg:#efe9ff;--tile-ink:#7c5cff}
+.tile.c2{--tile-bg:#ffe9f3;--tile-ink:#e0609b}
+.tile.c3{--tile-bg:#fff3dc;--tile-ink:#c08a2a}
+.tile.c4{--tile-bg:#e5f7f1;--tile-ink:#2fae7e}
+html.dark .tile.c1{--tile-bg:#241c3c}
+html.dark .tile.c2{--tile-bg:#2d1724}
+html.dark .tile.c3{--tile-bg:#2a2213}
+html.dark .tile.c4{--tile-bg:#122620}
+
+/* ---------- گفتگو ---------- */
+.chat-card{border-radius:var(--r-xl);padding:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-2)}
+.chat-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.chat-head .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+.chat-head b{font-size:13px}
+.chat-head span{font-size:11px;color:var(--ink-3)}
+.talk{display:flex;flex-direction:column;gap:9px;max-height:min(46vh,430px);overflow:auto;padding:4px 2px 6px;scroll-behavior:smooth}
+.msg{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.msg .who{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto;margin-top:2px}
+.msg.a .who{background:var(--accent-soft);color:var(--accent)}
+.msg.u{margin-inline-start:auto;flex-direction:row-reverse}
+.msg.u .who{background:var(--paper-2);color:var(--ink-3)}
+.msg > div{background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:9px 12px}
+.msg.u > div{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+.msg.u > div p{color:var(--accent-ink)}
+.msg p{margin:0;font-size:12.5px;line-height:1.95;white-space:pre-wrap}
+.msg .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.msg .acts .btn{height:28px;font-size:11px;border-radius:999px}
+.msg.typing > div{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.msg.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);display:inline-block;animation:blink 1.1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}
+.msg.typing i:nth-child(3){animation-delay:.3s}
+.composer{display:flex;align-items:center;gap:7px;margin-top:12px;background:var(--card-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:5px 6px 5px 12px}
+.composer:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.composer input{flex:1;min-width:0;border:none;background:none;outline:none;font-size:12.5px;padding:8px 4px}
+.rnd{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--card);border:1px solid var(--line);color:var(--ink-2);transition:all .16s var(--ease)}
+.rnd:hover{border-color:var(--accent);color:var(--accent)}
+.rnd.send{background:var(--grad);border:none;color:#fff;box-shadow:0 10px 18px -12px var(--accent)}
+.rnd.mic{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.rnd.mic[aria-pressed="true"]{background:var(--crit);border-color:transparent;color:#fff;animation:pulseRing 1.4s infinite}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sugg button{height:28px;padding:0 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  font-size:11px;color:var(--ink-2);transition:all .16s var(--ease)}
+.sugg button:hover{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- overlay شنیدن ---------- */
+.listen{position:fixed;inset:0;z-index:130;display:grid;place-items:end center;background:rgba(20,14,40,.42);
+  backdrop-filter:blur(6px);padding:0 0 18px}
+.listen[hidden]{display:none}
+.listen .panel{width:min(520px,94vw);background:var(--card);border-radius:26px;padding:18px;border:1px solid var(--line);
+  box-shadow:var(--sh-3);text-align:center}
+.listen .orb{width:64px;height:64px;border-radius:50%;margin:2px auto 10px;background:var(--grad);
+  display:grid;place-items:center;color:#fff;animation:pulseRing 1.5s infinite}
+.listen .bars{display:flex;gap:4px;justify-content:center;height:26px;align-items:flex-end;margin:6px 0 10px}
+.listen .bars i{width:4px;border-radius:3px;background:var(--accent);opacity:.85;animation:bar 1s infinite ease-in-out}
+.listen .tr{min-height:44px;font-size:13.5px;line-height:1.9;color:var(--ink)}
+.listen .hint{font-size:11px;color:var(--ink-3);margin-top:6px}
+.listen .row{justify-content:center;margin-top:12px}
+@keyframes bar{0%,100%{height:8px}50%{height:24px}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}
+  70%{box-shadow:0 0 0 16px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ---------- صفحۀ خانه ---------- */
+.sec-h{margin:22px 0 9px}
+.sec-h h2{font-size:14px;font-weight:700}
+.more{font-size:11.5px;color:var(--accent);font-weight:600}
+.kv{padding:9px 0}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(min-width:760px){ .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.quick{display:flex;flex-direction:column;gap:9px;align-items:flex-start;padding:14px;border-radius:20px;
+  background:var(--card);border:1px solid var(--line);text-align:start;box-shadow:var(--sh-1);transition:all .18s var(--ease)}
+.quick:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:var(--sh-2)}
+.quick .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.quick b{font-size:12.5px}
+.quick span{font-size:10.5px;color:var(--ink-3);line-height:1.7}
+
+
+/* ---------- بهینه‌سازی موبایل ---------- */
+@media(max-width:719px){
+  .card.hero2{padding:16px 15px 14px;border-radius:22px}
+  .hero-inner{grid-template-columns:1fr 104px;gap:8px;align-items:center}
+  .stage{min-width:0;width:104px}
+  .stage .face{width:104px;height:108px}
+  .stage::before{width:104px;height:104px;top:0}
+  .stage .state-chip{font-size:9px;padding:3px 8px}
+  .hero-title{font-size:18px;line-height:1.6}
+  .hero-sub{font-size:11.5px;line-height:1.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+  .greet{font-size:10.5px}
+  .card.hero2 .row{margin-top:11px!important;gap:7px;display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .card.hero2 .row .btn{font-size:11.5px;height:40px;padding:0 8px;width:100%}
+  .tiles{gap:9px;margin-top:11px}
+  .tile{padding:12px 12px 11px;border-radius:17px}
+  .tile b{font-size:20px}
+  .chat-card{padding:13px;border-radius:22px}
+  .talk{max-height:38vh}
+  .sugg{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}
+  .sugg::-webkit-scrollbar{display:none}
+  .sugg button{flex:0 0 auto}
+  .h-title{font-size:20px}
+}
+
+</style>
+</head>
+<body data-gender="female">
+<noscript>
+  <div style="padding:24px;font-family:Tahoma,sans-serif;line-height:2;background:#fff3f8;color:#2a1b22">
+    <b>برای استفاده از دستیار، جاوااسکریپت مرورگر باید فعال باشد.</b>
+    <p>در تنظیمات مرورگر (Chrome: Settings ▸ Privacy and security ▸ Site settings ▸ JavaScript) آن را فعال کنید و صفحه را دوباره باز کنید.</p>
+  </div>
+</noscript>
+
+<!-- ============ ONBOARDING ============ -->
+<div class="overlay" id="onboarding" hidden>
+  <div class="ob-wrap">
+    <div class="ob-top">
+      <div class="ob-bar"><i id="obBar" style="width:8%"></i></div>
+      <span class="ob-step" id="obStep">۱ از ۱۰</span>
+    </div>
+    <div id="obBody"></div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="5"/><circle cx="9.5" cy="12.5" r="1.6" fill="#fff"/><circle cx="14.5" cy="12.5" r="1.6" fill="#fff"/><path d="M12 2v3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <b id="brandName">دستیار</b>
+        <span id="brandSub">فضای شخصی</span>
+      </span>
+    </div>
+    <span class="grow"></span>
+    <span class="chip-status" id="subChip">آزمایشی</span>
+    <button class="iconbtn" id="bellBtn" aria-label="اعلان‌ها" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16z"/><path d="M10 21h4"/></svg>
+      <span class="pip" id="bellPip" hidden></span>
+    </button>
+    <button class="iconbtn" id="themeBtn" aria-label="تم روشن/تیره">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>
+    </button>
+    <button class="iconbtn" id="profileBtn" aria-label="پروفایل">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.6-4 4.2-6 7.5-6s5.9 2 7.5 6"/></svg>
+    </button>
+  </header>
+
+  <aside class="side">
+  <div class="side-brand side-only">
+    <span class="av" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24"><rect x="3.5" y="6" width="17" height="14" rx="6" fill="var(--accent)"/><circle cx="9.4" cy="13" r="1.9" fill="#fff"/><circle cx="14.6" cy="13" r="1.9" fill="#fff"/><path d="M12 2.4v3.2" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </span>
+    <span><b id="sideName">دستیار</b><span id="sideSub">فضای شخصی</span></span>
+  </div>
+  <nav class="nav" id="nav" aria-label="بخش‌ها">
+    <button data-view="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+      خانه
+    </button>
+    <button data-view="tasks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+      کارها
+    </button>
+    <button data-view="calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      تقویم
+    </button>
+    <button data-view="period" id="navPeriod" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.7-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.3-7 10-7 10z"/></svg>
+      چرخه من
+    </button>
+    <button data-view="report">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-6 3 4 4-6"/></svg>
+      گزارش
+    </button>
+    <button data-view="sub">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18"/></svg>
+      اشتراک
+    </button>
+    <button data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+      تنظیمات
+    </button>
+  </nav>
+  <div class="side-foot side-only">
+    <div class="upsell">
+      <b id="upTitle">اشتراک حرفه‌ای</b>
+      <span id="upSub">همه قابلیت‌ها، دستیار صوتی و گزارش‌های هوشمند</span>
+      <button class="btn" id="upBtn">ارتقا به حرفه‌ای</button>
+    </div>
+    <button class="userchip" id="sideUser" aria-label="پروفایل و تنظیمات">
+      <span class="av" id="userAv">ف</span>
+      <span style="min-width:0;flex:1"><b id="userName">کاربر</b><span id="userRole">حساب شخصی</span></span>
+    </button>
+  </div>
+  </aside>
+
+  <main id="view" class="view"></main>
+</div>
+
+<!-- ============ MODAL / TOASTS ============ -->
+<div class="listen" id="listen" hidden>
+  <div class="panel" role="dialog" aria-label="در حال شنیدن">
+    <div class="orb" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </div>
+    <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tr" id="listenText">گوش می‌دهم…</div>
+    <div class="hint" id="listenHint">حرف بزنید؛ وقتی ساکت شوید خودم می‌فرستم</div>
+    <div class="row">
+      <button class="btn" id="listenCancel">لغو</button>
+      <button class="btn primary" id="listenSend">ارسال</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-h"><h3 id="modalTitle">—</h3><button class="iconbtn" id="modalClose" aria-label="بستن">✕</button></div>
+    <div class="modal-b" id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+/* ==========================================================================
+   دستیار — اپلیکیشن کامل سمت کلاینت (نسخه قابل استفاده روی GitHub Pages)
+   داده‌ها در localStorage ذخیره می‌شوند؛ لایه‌های بک‌اند در فاز بعد وصل می‌شوند.
+   ========================================================================== */
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const FAD = "۰۱۲۳۴۵۶۷۸۹";
+  const fa = (v) => String(v).replace(/\d/g, (d) => FAD[+d]);
+  const money = (n) => fa(Number(n).toLocaleString("en-US")).replace(/,/g, "٬");
+
+  /* ---------- date utils ---------- */
+  const iso = (d) => { const x = new Date(d); const p = (n) => String(n).padStart(2, "0"); return x.getFullYear() + "-" + p(x.getMonth() + 1) + "-" + p(x.getDate()); };
+  const parseISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return iso(d); };
+  const diffDays = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 86400000);
+  const today = () => iso(new Date());
+  const fmtFa = (s, opt) => parseISO(s).toLocaleDateString("fa-IR", opt || { day: "numeric", month: "long" });
+  const fmtFaFull = (s) => parseISO(s).toLocaleDateString("fa-IR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  /* ---------- jalali calendar ---------- */
+  function j2g(jy, jm, jd) {
+    const gd = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const jdm = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
+    let jy2 = jy - 979, jm2 = jm - 1, jd2 = jd - 1;
+    let jdn = 365 * jy2 + Math.floor(jy2 / 33) * 8 + Math.floor(((jy2 % 33) + 3) / 4);
+    for (let i = 0; i < jm2; i++) jdn += jdm[i];
+    jdn += jd2;
+    let gdn = jdn + 79;
+    let gy = 1600 + 400 * Math.floor(gdn / 146097); gdn %= 146097;
+    let leap = true;
+    if (gdn >= 36525) { gdn--; gy += 100 * Math.floor(gdn / 36524); gdn %= 36524; if (gdn >= 365) gdn++; else leap = false; }
+    gy += 4 * Math.floor(gdn / 1461); gdn %= 1461;
+    if (gdn >= 366) { leap = false; gdn--; gy += Math.floor(gdn / 365); gdn %= 365; }
+    let i = 0;
+    for (; i < 12; i++) { const dd = gd[i] + (i === 1 && leap ? 1 : 0); if (gdn < dd) break; gdn -= dd; }
+    return iso(new Date(gy, i, gdn + 1));
+  }
+  const jMonthLen = (jy, jm) => diffDays(j2g(jy, jm, 1), jm === 12 ? j2g(jy + 1, 1, 1) : j2g(jy, jm + 1, 1));
+  function g2j(dt) {
+    const s = iso(dt);
+    let jy = new Date(dt).getFullYear() - 621;
+    while (j2g(jy, 1, 1) > s) jy--;
+    while (j2g(jy + 1, 1, 1) <= s) jy++;
+    let jm = 1;
+    for (let m = 12; m >= 1; m--) { if (j2g(jy, m, 1) <= s) { jm = m; break; } }
+    return { jy, jm, jd: diffDays(j2g(jy, jm, 1), s) + 1 };
+  }
+  const J_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+  const J_WEEK = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+  const weekdayOf = (isoStr) => (parseISO(isoStr).getDay() + 1) % 7; // 0 = شنبه
+  function parseFaDate(str) {
+    if (!str) return null;
+    const map = "۰۱۲۳۴۵۶۷۸۹";
+    const t = String(str).replace(/[۰-۹]/g, (d) => String(map.indexOf(d))).replace(/[^\d]+/g, " ").trim();
+    const parts = t.split(" ").filter(Boolean).map(Number);
+    if (parts.length !== 3 || parts.some((n) => !n)) return null;
+    let [y, m, d] = parts;
+    if (y < 100) y += 1400;
+    if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+    return j2g(y, m, d);
+  }
+  function parseDue(str) {
+    const t = String(str || "").trim();
+    if (!t) return today();
+    if (/پس\s?فردا/.test(t)) return addDays(today(), 2);
+    if (/فردا/.test(t)) return addDays(today(), 1);
+    if (/امروز|امشب/.test(t)) return today();
+    if (/هفته بعد/.test(t)) return addDays(today(), 7);
+    const jd = parseFaDate(t);
+    if (jd) return jd;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+    return today();
+  }
+
+  /* ---------- state ---------- */
+  const KEY = "pa_app_v1";
+  const DEFAULT_CATS = [
+    { id: "work", name: "کار", color: "#2563eb" },
+    { id: "personal", name: "شخصی", color: "#e0568b" },
+    { id: "buy", name: "خرید", color: "#b7791f" },
+    { id: "health", name: "سلامت", color: "#0f9d63" },
+    { id: "learn", name: "یادگیری", color: "#7c3aed" },
+    { id: "comm", name: "ارتباط", color: "#0891b2" }
+  ];
+  const blank = () => ({
+    v: 1, onboarded: false,
+    profile: { name: "", gender: "female", role: "", team: "", accountType: "personal", workStart: "09:00", workEnd: "18:00", tone: "friendly", voiceGender: "auto", voiceRate: 1 },
+    sub: { status: "none", plan: "monthly", startedAt: null, renewsAt: null, invoice: null, usedFirstDiscount: false, trialEndsAt: null, cancelledAt: null },
+    period: { enabled: false, lastStart: null, cycleLen: 28, periodLen: 5, pain: "medium", symptoms: [], alerts: { before: true, during: true, after: true }, logs: [] },
+    tasks: [], cats: DEFAULT_CATS.slice(), msgs: [], notifs: [], rules: [],
+    settings: { theme: "auto", autoplay: true, sound: true, conversation: true, inAppNotif: true, smartTips: true },
+    ai: { provider: "off", key: "", model: "", baseUrl: "", lastCheck: null },
+    pending: null, mem: [], memAskId: null, lastReplan: null,
+    meta: { createdAt: today(), lastVisit: today() }
+  });
+  let S = blank();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const loaded = JSON.parse(raw);
+      S = Object.assign(blank(), loaded);
+      S.profile = Object.assign(blank().profile, loaded.profile || {});
+      S.sub = Object.assign(blank().sub, loaded.sub || {});
+      S.period = Object.assign(blank().period, loaded.period || {});
+      S.period.alerts = Object.assign(blank().period.alerts, (loaded.period || {}).alerts || {});
+      S.settings = Object.assign(blank().settings, loaded.settings || {});
+      S.ai = Object.assign(blank().ai, loaded.ai || {});
+      if (!S.meta.voiceMigrated) { S.settings.autoplay = true; S.settings.conversation = true; S.meta.voiceMigrated = true; }
+    }
+  } catch (e) { console.warn("state load failed", e); }
+  let saveWarned = false;
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) {
+      if (!saveWarned) { saveWarned = true; console.warn("storage unavailable", e); toast("ذخیره‌سازی دائمی در این محیط ممکن نیست؛ داده‌ها فقط تا بستن صفحه می‌مانند", "warn"); }
+    }
+  };
+
+  /* ---------- theme / gender ---------- */
+  function applyTheme() {
+    document.body.dataset.gender = S.profile.gender === "male" ? "male" : "female";
+    const t = S.settings.theme;
+    const dark = t === "dark" || (t === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+  }
+
+  /* ---------- toast / modal ---------- */
+  const toasts = $("#toasts");
+  function toast(msg, kind) {
+    if (!toasts) return;
+    const el = document.createElement("div");
+    el.className = "toast" + (kind ? " " + kind : "");
+    el.textContent = msg;
+    toasts.appendChild(el);
+    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 220); }, 3200);
+  }
+  const modal = $("#modal");
+  function openModal(title, html) {
+    $("#modalTitle").textContent = title;
+    $("#modalBody").innerHTML = html;
+    modal.hidden = false;
+  }
+  const closeModal = () => { modal.hidden = true; };
+  if (modal) {
+    $("#modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  }
+
+  /* ---------- robot face ---------- */
+  function faceSVG() {
+    return `
+      <svg class="face" id="face" viewBox="0 0 240 250" data-state="idle" role="img" aria-label="چهره دستیار — آماده">
+        <defs>
+          <linearGradient id="shellGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--shell-1)"/><stop offset="1" stop-color="var(--shell-2)"/>
+          </linearGradient>
+          <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--screen-1)"/><stop offset="1" stop-color="var(--screen-2)"/>
+          </linearGradient>
+          <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--bow)"/><stop offset="1" stop-color="var(--bow-2)"/>
+          </linearGradient>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <g class="breathe">
+          <circle class="ring r1" cx="120" cy="123" r="104"/>
+          <circle class="ring r2" cx="120" cy="123" r="104"/>
+          <circle class="ring r3" cx="120" cy="123" r="104"/>
+          <path d="M100 210h40l7 12h-54z" class="shell"/>
+          <ellipse cx="120" cy="226" rx="34" ry="6" class="shell" opacity=".85"/>
+          <rect class="ear" x="22" y="104" width="14" height="42" rx="7"/>
+          <rect class="ear" x="204" y="104" width="14" height="42" rx="7"/>
+          <g class="bow" transform="translate(64 30)">
+            <path d="M0 0C-9-13-28-18-32-7c-4 10 12 16 32 9z" fill="url(#bowGrad)"/>
+            <path d="M0 0C9-13 28-18 32-7c4 10-12 16-32 9z" fill="url(#bowGrad)"/>
+            <path d="M-3 3c-3 11-9 18-16 22l8 1c5-4 8-9 10-16z" fill="var(--bow-2)" opacity=".92"/>
+            <path d="M3 3c3 11 9 18 16 22l-8 1c-5-4-8-9-10-16z" fill="var(--bow-2)" opacity=".92"/>
+            <circle cx="0" cy="0" r="5.4" fill="var(--bow-2)"/>
+            <circle cx="-1.4" cy="-1.4" r="1.7" fill="#fff" opacity=".55"/>
+          </g>
+          <rect class="shell" x="34" y="46" width="172" height="164" rx="46"/>
+          <rect class="screen" x="44" y="56" width="152" height="144" rx="38"/>
+          <path d="M44 94c0-21 17-38 38-38h76c8 0 15 2 21 7-30-4-70 6-95 31-14 14-24 30-30 48-6-14-10-30-10-48z" fill="#fff" opacity=".06"/>
+          <g class="eyes">
+            <rect class="eye-halo" x="74" y="94" width="26" height="56" rx="13"/>
+            <rect class="eye-halo" x="140" y="94" width="26" height="56" rx="13"/>
+            <rect class="eye" id="eyeL" x="78" y="98" width="18" height="48" rx="9"/>
+            <rect class="eye" id="eyeR" x="144" y="98" width="18" height="48" rx="9"/>
+          </g>
+          <circle class="listen-eye" cx="87" cy="122" r="9"/>
+          <circle class="listen-eye" cx="153" cy="122" r="9"/>
+          <path class="spark" d="M153 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <circle class="dot d1" cx="98" cy="176" r="3.4"/>
+          <circle class="dot d2" cx="112" cy="176" r="3.4"/>
+          <circle class="dot d3" cx="126" cy="176" r="2.8"/>
+          <g class="wave">
+            <rect x="98" y="168" width="4" height="8" rx="2"/>
+            <rect x="106" y="168" width="4" height="8" rx="2"/>
+            <rect x="114" y="168" width="4" height="8" rx="2"/>
+            <rect x="122" y="168" width="4" height="8" rx="2"/>
+            <rect x="130" y="168" width="4" height="8" rx="2"/>
+            <rect x="138" y="168" width="4" height="8" rx="2"/>
+          </g>
+        </g>
+      </svg>`;
+  }
+  const STATE_LABEL = { idle: "آماده", listening: "در حال گوش دادن", thinking: "در حال فکر کردن", speaking: "در حال صحبت", notifying: "اعلان" };
+  function faceState(s) {
+    const f = $("#face"); if (!f) return;
+    f.dataset.state = s;
+    const chip = $("#stateChip");
+    if (chip) { chip.dataset.s = s; chip.innerHTML = "<i></i>" + (STATE_LABEL[s] || s); }
+    if (f) f.setAttribute("aria-label", "چهره دستیار — " + (STATE_LABEL[s] || s));
+  }
+
+  /* ---------- صدای دستیار: گفتن (TTS) و شنیدن (STT) ---------- */
+  const synth = window.speechSynthesis;
+  let voicesReady = false, speaking = false, waveTimer = null, audioUnlocked = false, unlockPending = null;
+  let ttsQueue = [], ttsBusy = false;
+
+  function refreshVoices() {
+    if (!synth) return;
+    const list = synth.getVoices() || [];
+    voicesReady = list.length > 0;
+    return list;
+  }
+  if (synth) {
+    refreshVoices();
+    if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", refreshVoices);
+    else synth.onvoiceschanged = refreshVoices;
+    setTimeout(refreshVoices, 300); setTimeout(refreshVoices, 1200); setTimeout(refreshVoices, 2600);
+  }
+
+  function faVoices() {
+    const all = (synth && synth.getVoices()) || [];
+    const fa = all.filter((v) => /^fa/i.test(v.lang) || /persian|farsi|فارسی|ایران|iran/i.test(v.name));
+    return fa;
+  }
+  function pickVoice() {
+    const all = (synth && synth.getVoices()) || [];
+    const pool = faVoices();
+    const extra = all.filter((v) => /^ar/i.test(v.lang));
+    const list = pool.length ? pool : (extra.length ? extra : all.filter((v) => /^en/i.test(v.lang)));
+    if (!list.length) return null;
+    const want = S.profile.voiceGender;
+    const femaleRe = /female|woman|zari|sara|maryam|samantha|victoria|karen|zira|hasti|هستی|سارا|مریم/i;
+    const maleRe = /male\b|man\b|david|daniel|alex|fred|majid|مجید|پوریا/i;
+    if (want === "female") return list.find((v) => femaleRe.test(v.name)) || list[0];
+    if (want === "male") return list.find((v) => maleRe.test(v.name)) || list[0];
+    const pref = S.profile.gender === "male" ? maleRe : femaleRe;
+    return list.find((v) => pref.test(v.name)) || list[0];
+  }
+
+  function startWave() {
+    stopWave();
+    let t = 0;
+    waveTimer = setInterval(() => {
+      t += 0.25;
+      $$(".wave rect").forEach((r, i) => {
+        const h = 6 + Math.abs(Math.sin(t * 2 + i * 0.9)) * 26;
+        r.setAttribute("height", h.toFixed(1));
+        r.setAttribute("y", (176 - h).toFixed(1));
+      });
+    }, 110);
+  }
+  function stopWave() {
+    if (waveTimer) clearInterval(waveTimer);
+    waveTimer = null;
+    $$(".wave rect").forEach((r) => { r.setAttribute("height", "8"); r.setAttribute("y", "168"); });
+  }
+
+  /* آنلاک صدا: مرورگرها تا اولین لمس کاربر اجازه پخش نمی‌دهند */
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      if (synth) {
+        const u = new SpeechSynthesisUtterance(" ");
+        u.volume = 0; u.lang = "fa-IR";
+        synth.speak(u);
+        setTimeout(() => { try { synth.cancel(); } catch (e) {} }, 60);
+      }
+    } catch (e) { /* ignore */ }
+    if (unlockPending) { const t = unlockPending; unlockPending = null; setTimeout(() => speak(t), 120); }
+  }
+
+  const cleanForSpeech = (t) => String(t)
+    .replace(/[«»"'`]/g, "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/[•·—–]/g, "،")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  function speak(text, done) {
+    const clean = cleanForSpeech(text);
+    if (!clean) { if (done) done(); return; }
+    if (!synth) { faceState("idle"); if (done) done(); speechUnavailable(); return; }
+    if (!S.settings.sound) { if (done) done(); return; }
+    if (!audioUnlocked) { unlockPending = clean; return; }
+
+    ttsQueue = ttsQueue.concat(splitSentences(clean));
+    if (!ttsBusy) runTtsQueue(done);
+  }
+
+  function splitSentences(t) {
+    const parts = t.split(/(?<=[.!؟?\n])\s+/).map((x) => x.trim()).filter(Boolean);
+    const out = [];
+    parts.forEach((p) => {
+      if (p.length <= 180) out.push(p);
+      else p.split(/(?<=،)\s+/).forEach((q) => out.push(q));
+    });
+    return out.length ? out : [t];
+  }
+
+  function runTtsQueue(done) {
+    if (!ttsQueue.length) {
+      ttsBusy = false; speaking = false; stopWave(); faceState("idle");
+      if (done) done();
+      return;
+    }
+    ttsBusy = true;
+    speaking = true;
+    faceState("speaking");
+    startWave();
+    const chunk = ttsQueue.shift();
+    const v = pickVoice();
+    let finished = false;
+    const next = () => { if (finished) return; finished = true; setTimeout(() => runTtsQueue(done), 90); };
+    try {
+      const u = new SpeechSynthesisUtterance(chunk);
+      if (v) { u.voice = v; u.lang = v.lang || "fa-IR"; } else { u.lang = "fa-IR"; }
+      u.rate = Number(S.profile.voiceRate) || 1;
+      u.pitch = S.profile.gender === "male" ? 0.95 : 1.08;
+      u.onend = next;
+      u.onerror = next;
+      synth.speak(u);
+      setTimeout(next, Math.min(20000, 1600 + chunk.length * 110));
+    } catch (e) { next(); }
+  }
+
+  function stopSpeak() {
+    ttsQueue = [];
+    ttsBusy = false; speaking = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    stopWave(); faceState("idle");
+  }
+
+  let speechWarned = false;
+  function speechUnavailable() {
+    if (speechWarned) return;
+    speechWarned = true;
+    toast("این مرورگر موتور صدا ندارد؛ متن را می‌نویسم. در کروم یا اج امتحان کنید.", "warn");
+  }
+
+  function speakIfAuto(text) {
+    if (!S.settings.autoplay) return;
+    speak(text);
+  }
+
+  /* ---------- شنیدن (تبدیل گفتار به متن) ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, listening = false, lastVoiceInput = false, listenBase = "";
+
+  const micSupported = () => !!SR;
+
+  function listenUI(show, txt) {
+    const el = $("#listen");
+    if (!el) return;
+    el.hidden = !show;
+    if (txt !== undefined) { const t = $("#listenText"); if (t) t.textContent = txt; }
+    document.body.style.overflow = show ? "hidden" : "";
+  }
+
+  async function startListening() {
+    if (listening) { stopListening(); return; }
+    if (!micSupported()) {
+      openModal("میکروفن در این مرورگر پشتیبانی نمی‌شود", `
+        <p class="muted">تبدیل گفتار به متن در این مرورگر فعال نیست. این‌ها را امتحان کنید:</p>
+        <ul class="feature-list" style="margin-top:10px">
+          <li>مرورگر <b>Chrome</b> یا <b>Edge</b> نسخه جدید (اندروید/ویندوز/مک)</li>
+          <li>سایت باید با <code>https://</code> باز شده باشد (GitHub Pages این‌طور است)</li>
+          <li>در آیفون: Safari نسخه ۱۶ به بالا، و اجازه میکروفن را بدهید</li>
+        </ul>
+        <p class="muted" style="margin-top:10px">تا آن موقع می‌توانید تایپ کنید؛ همه‌چیز جز میکروفن کار می‌کند.</p>`);
+      return;
+    }
+    stopSpeak();
+    try {
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((t) => t.stop());
+      }
+    } catch (e) {
+      toast("اجازه میکروفن داده نشد. از تنظیمات مرورگر، دسترسی میکروفن این سایت را «اجازه» کنید.", "err");
+      return;
+    }
+    listenBase = "";
+    try {
+      rec = new SR();
+      rec.lang = "fa-IR";
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = () => {
+        listening = true;
+        faceState("listening");
+        const mic = $("#micBtn"); if (mic) mic.setAttribute("aria-pressed", "true");
+        listenUI(true, "گوش می‌دهم…");
+      };
+      rec.onresult = (ev) => {
+        let finalTxt = "", interim = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const r = ev.results[i];
+          if (r.isFinal) finalTxt += r[0].transcript; else interim += r[0].transcript;
+        }
+        if (finalTxt) listenBase += finalTxt;
+        const show = (listenBase + " " + interim).trim();
+        listenUI(true, show || "گوش می‌دهم…");
+        if (finalTxt) {
+          const txt = listenBase.trim();
+          setTimeout(() => { stopListening(); if (txt) sendUserMessage(txt, true); }, 200);
+        }
+      };
+      rec.onerror = (ev) => {
+        listening = false;
+        const mic = $("#micBtn"); if (mic) mic.setAttribute("aria-pressed", "false");
+        faceState("idle");
+        listenUI(false);
+        const map = {
+          "not-allowed": "دسترسی میکروفن مسدود است. در نوار آدرس، آیکن قفل 🔒 → Microphone → Allow را انتخاب کنید.",
+          "service-not-allowed": "سرویس تبدیل گفتار در دسترس نیست؛ با Chrome و اتصال اینترنت امتحان کنید.",
+          "no-speech": "چیزی نشنیدم؛ دوباره دکمه میکروفن را بزنید و واضح‌تر بگویید.",
+          "audio-capture": "میکروفنی پیدا نشد. مطمئن شوید میکروفن وصل و فعال است.",
+          "network": "برای تشخیص گفتار، اینترنت لازم است؛ اتصال را بررسی کنید.",
+          "aborted": ""
+        };
+        const msg = map[ev.error] !== undefined ? map[ev.error] : ("خطا در تشخیص گفتار: " + ev.error);
+        if (msg) toast(msg, "warn");
+      };
+      rec.onend = () => {
+        listening = false;
+        const mic = $("#micBtn"); if (mic) mic.setAttribute("aria-pressed", "false");
+        if (faceState) faceState("idle");
+        listenUI(false);
+      };
+      rec.start();
+    } catch (e) {
+      listening = false;
+      toast("شروع شنیدن ممکن نشد؛ دوباره تلاش کنید.", "warn");
+    }
+  }
+
+  function stopListening() {
+    listening = false;
+    try { if (rec) rec.stop(); } catch (e) {}
+    const mic = $("#micBtn"); if (mic) mic.setAttribute("aria-pressed", "false");
+    listenUI(false);
+    faceState("idle");
+  }
+
+  function listenSendNow() {
+    const txt = (listenBase || ($("#listenText") || {}).textContent || "").trim().replace(/^گوش می‌دهم…?$/, "");
+    stopListening();
+    if (txt) sendUserMessage(txt, true);
+  }
+
+  /* ---------- categories ---------- */
+  const CAT_RULES = [
+    { cat: "work", re: /جلسه|پروژه|گزارش|قرارداد|مشتری|تیم|ایمیل|ارائه|داشبورد|سند|سازمان/ },
+    { cat: "buy", re: /خرید|بخرم|سوپر|نان|شیر|میوه|فروشگاه|سفارش/ },
+    { cat: "health", re: /دکتر|دارو|ورزش|دندان|آزمایش|خواب|پیاده|درمان|سلامت/ },
+    { cat: "learn", re: /کتاب|دوره|یادگیری|مطالعه|تمرین|آموزش|زبان/ },
+    { cat: "comm", re: /تماس|تلفن|پیام|ایمیل بزن|ملاقات|دیدار|پاسخ/ },
+    { cat: "personal", re: /خانه|خانواده|تولد|سفر|لباس|آرایش|پریود|قاعدگی/ }
+  ];
+  function guessCat(title) {
+    for (const r of (S.rules || [])) {
+      try { if (new RegExp(r.pat).test(title)) return r.cat; } catch (e) { /* ignore bad rule */ }
+    }
+    for (const r of CAT_RULES) if (r.re.test(title)) return r.cat;
+    return "personal";
+  }
+  const catById = (id) => S.cats.find((c) => c.id === id) || S.cats[0];
+  function catPill(id) {
+    const c = catById(id);
+    return `<span class="pill" style="color:${c.color};border-color:${c.color}40;background:${c.color}12">${c.name}</span>`;
+  }
+
+  /* ---------- period engine ---------- */
+  function cycleInfo(dateIso) {
+    const p = S.period;
+    if (!p.lastStart) return null;
+    let start = p.lastStart, d = diffDays(start, dateIso);
+    const len = Math.max(20, Math.min(45, p.cycleLen || 28));
+    while (d >= len) { start = addDays(start, len); d -= len; }
+    while (d < 0) { start = addDays(start, -len); d += len; }
+    const day = d + 1;
+    const ovu = Math.round(len / 2);
+    let phase = "فولیکولی";
+    if (day <= p.periodLen) phase = "قاعدگی";
+    else if (Math.abs(day - ovu) <= 1) phase = "تخمک‌گذاری";
+    else if (day > ovu) phase = "لوتئال";
+    return { start, day, phase, len, nextStart: addDays(start, len), daysToNext: diffDays(dateIso, addDays(start, len)), ovu, periodLen: p.periodLen };
+  }
+  const periodActive = () => S.profile.gender === "female" && S.profile.accountType === "personal" && S.period.enabled;
+
+  function periodAlerts() {
+    const out = [];
+    if (!periodActive() || !S.period.lastStart) return out;
+    const info = cycleInfo(today());
+    if (!info) return out;
+    const a = S.period.alerts;
+    if (a.before && info.daysToNext <= 3 && info.daysToNext >= 0) {
+      out.push({ id: "p-before", t: "نزدیک شروع چرخه", s: "پیش‌بینی: " + fmtFa(info.nextStart) + " — " + fa(info.daysToNext) + " روز دیگر", tone: "warn" });
+    }
+    if (a.during && info.day <= info.periodLen) {
+      out.push({ id: "p-during", t: "روز " + fa(info.day) + " از قاعدگی", s: "استراحت، آب و مسکن را فراموش نکنید", tone: "crit" });
+    }
+    if (a.after && info.day === info.periodLen + 1) {
+      out.push({ id: "p-after", t: "پایان قاعدگی", s: "چرخه جدید شروع شد — علائم را ثبت کنید", tone: "ok" });
+    }
+    return out;
+  }
+
+  /* ---------- notifications ---------- */
+  function buildNotifs() {
+    const list = [];
+    list.push(...periodAlerts());
+    const open = S.tasks.filter((t) => !t.done && t.due && t.due <= today());
+    if (open.length) list.push({ id: "n-due", t: fa(open.length) + " کار سررسیدشده", s: open[0].title, tone: "warn" });
+    if (S.sub.status === "active" && S.sub.renewsAt) {
+      const d = diffDays(today(), S.sub.renewsAt);
+      if (d <= 5 && d >= 0) list.push({ id: "n-sub", t: "تمدید اشتراک", s: fa(d) + " روز تا پایان دوره", tone: "acc" });
+    }
+    if (S.sub.status === "trial" && S.sub.trialEndsAt) {
+      const d = diffDays(today(), S.sub.trialEndsAt);
+      list.push({ id: "n-trial", t: "دوره آزمایشی", s: d >= 0 ? fa(d) + " روز باقی مانده" : "دوره آزمایشی تمام شد", tone: d >= 0 ? "acc" : "crit" });
+    }
+    const unread = list.filter((n) => !S.notifs.some((r) => r.id === n.id && r.seen));
+    const pip = $("#bellPip"); if (pip) pip.hidden = unread.length === 0;
+    return list;
+  }
+
+  /* ---------- router ---------- */
+  let currentView = "home";
+  function go(view) {
+    if (view === "period" && !periodActive()) view = "settings";
+    currentView = view;
+    $$("#nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false"));
+    const map = { home: renderHome, tasks: renderTasks, calendar: renderCalendar, period: renderPeriod, report: renderReport, sub: renderSub, settings: renderSettings };
+    if (map[view]) map[view]();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    buildNotifs();
+  }
+  const viewEl = () => $("#view");
+  const setView = (html) => { const v = viewEl(); v.innerHTML = html; v.classList.remove("view"); void v.offsetWidth; v.classList.add("view"); };
+
+  /* ================= مغز دستیار ================= */
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const escapeHtml = (v) => String(v === undefined || v === null ? "" : v)
+    .replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function norm(t) {
+    return String(t || "")
+      .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+      .replace(/[ي]/g, "ی").replace(/[ك]/g, "ک")
+      .replace(/\u200c/g, " ")
+      .replace(/[!؟?.,،؛:]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /* ---------- خلاصه روز ---------- */
+  function dailySummary() {
+    const t = today();
+    const open = S.tasks.filter((x) => !x.done);
+    const doneCount = S.tasks.filter((x) => x.done).length;
+    const overdue = open.filter((x) => x.due && x.due < t);
+    const todayTasks = open.filter((x) => x.due === t);
+    let txt = "امروز " + fa(open.length) + " کار باز داری";
+    if (doneCount) txt += " و " + fa(doneCount) + " کار انجام شده";
+    txt += ".";
+    if (overdue.length) txt += " " + fa(overdue.length) + " کار عقب‌افتاده داری که بهتره اول سراغشون بری.";
+    if (todayTasks.length) txt += " کارهای امروز: " + todayTasks.slice(0, 3).map((x) => "«" + x.title + "»").join("، ") + ".";
+    if (periodActive() && S.period.lastStart) {
+      const i = cycleInfo(t);
+      if (i) txt += " چرخه‌ات روز " + fa(i.day) + " در مرحله " + i.phase + " است و شروع بعدی " + fmtFa(i.nextStart) + ".";
+    }
+    if (S.sub.status === "trial" && S.sub.trialEndsAt) {
+      const d = Math.max(0, diffDays(t, S.sub.trialEndsAt));
+      if (d <= 5) txt += " دوره آزمایشی " + fa(d) + " روز دیگه تموم می‌شه.";
+    }
+    const ml = memLine();
+    if (ml) txt += " " + ml;
+    return txt;
+  }
+
+  function planOfDay() {
+    const t = today();
+    const open = S.tasks.filter((x) => !x.done);
+    if (!open.length) return "الان هیچ کار بازی نداری. اگر کاری هست بگو تا ثبتش کنم.";
+    const score = (x) => {
+      let s = 0;
+      if (x.due && x.due < t) s += 100;
+      else if (x.due === t) s += 60;
+      else if (x.due && diffDays(t, x.due) <= 2) s += 30;
+      if (x.time) s += 10;
+      if (["work", "health"].includes(x.cat)) s += 8;
+      return -s;
+    };
+    const sorted = open.slice().sort((a, b) => score(a) - score(b)).slice(0, 5);
+    const lines = sorted.map((x, i) => fa(i + 1) + ". «" + x.title + "»" + (x.due === t ? " (امروز)" : x.due ? " (" + fmtFa(x.due) + ")" : "") + (x.time ? " ساعت " + fa(x.time) : ""));
+    return "پیشنهاد من برای امروز به ترتیب اولویت:\n" + lines.join("\n") + "\nبا «شروع کنیم» اولین مورد را باز کنم؟";
+  }
+
+
+  /* ================= موتور بازچینش روز (دستیار انسانی) ================= */
+  const DAY_START = 8 * 60, SLOT_GAP = 10;
+  const dayEnd = () => Math.max(22 * 60, toMin((S.profile || {}).workEnd) || 0);
+  const toMin = (hhmm) => { const m = String(hhmm || "").match(/^(\d{1,2}):(\d{2})$/); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const toHHMM = (min) => String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0");
+  function taskMins(x) {
+    if (x && x.mins) return Math.max(10, Math.min(240, x.mins));
+    const n = norm((x && x.title) || "");
+    if (/جلسه|ملاقات|تماس|مصاحبه|ویزیت|دکتر/.test(n)) return 45;
+    if (/گزارش|نوشتن|مقاله|برنامه|طرح|پروژه/.test(n)) return 60;
+    if (/خرید|پرداخت|قسط|فاکتور|خرید/.test(n)) return 25;
+    return 40;
+  }
+  function prioScore(x) {
+    const t = today();
+    let s = 0;
+    if (x.due && x.due < t) s += 120 + Math.min(30, diffDays(x.due, t));
+    else if (x.due === t) s += 70;
+    if (x.prio === "high") s += 30;
+    if (x.prio === "low") s -= 20;
+    const c = catById(x.cat);
+    if (c && /کار|سلامت|ارتباط/.test(c.name)) s += 10;
+    if (x.time) s += 5;
+    return s;
+  }
+  function freeSlots(busy, from) {
+    const out = [];
+    let cur = from;
+    busy.slice().sort((a, b) => a.s - b.s).forEach((b) => {
+      if (b.s > cur) out.push({ s: cur, e: b.s });
+      cur = Math.max(cur, b.e + SLOT_GAP);
+    });
+    const END = dayEnd();
+    if (END > cur) out.push({ s: cur, e: END });
+    return out;
+  }
+  function replanDay(opts) {
+    opts = opts || {};
+    const t = today();
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const from = opts.allDay ? DAY_START : Math.max(DAY_START, Math.ceil((nowMin + 5) / 5) * 5);
+    const pool = S.tasks.filter((x) => !x.done && x.due && x.due <= t);
+    if (!pool.length) return { moved: [], pushed: [], fixed: 0, empty: true };
+    const snapshot = S.tasks.map((x) => ({ id: x.id, due: x.due, time: x.time }));
+    const fixed = [], float = [];
+    pool.forEach((x) => {
+      const m = toMin(x.time);
+      if (m !== null && x.due === t && m >= from) fixed.push({ s: m, e: m + taskMins(x) });
+      else float.push(x);
+    });
+    float.sort((a, b) => prioScore(b) - prioScore(a));
+    let busy = fixed.slice();
+    const moved = [], pushed = [];
+    float.forEach((x) => {
+      const dur = Math.max(10, taskMins(x));
+      let start = null;
+      const slots = freeSlots(busy, from);
+      for (let i = 0; i < slots.length; i++) {
+        if (slots[i].e - slots[i].s >= dur) { start = slots[i].s; break; }
+      }
+      if (start === null) {
+        pushed.push({ id: x.id, title: x.title, to: addDays(t, 1) });
+        x.due = addDays(t, 1); x.time = "";
+        return;
+      }
+      moved.push({ id: x.id, title: x.title, from: x.time || "", to: toHHMM(start), late: x.due < t });
+      x.due = t; x.time = toHHMM(start);
+      busy = busy.concat([{ s: start, e: start + dur }]);
+    });
+    S.lastReplan = { at: Date.now(), snapshot, moved: moved.length, pushed: pushed.length };
+    save();
+    return { moved, pushed, fixed: fixed.length };
+  }
+  function replanText(r) {
+    if (r.empty) return "کار بازی برای امروز نداری؛ چیزی برای جابه‌جایی نیست.";
+    const parts = [];
+    if (r.moved.length) parts.push("برنامهٔ امروز را دوباره چیدم: " + r.moved.slice(0, 4).map((m) => "«" + m.title + "» ساعت " + fa(m.to)).join("، ") + (r.moved.length > 4 ? " و " + fa(r.moved.length - 4) + " مورد دیگر" : ""));
+    if (r.pushed.length) parts.push(fa(r.pushed.length) + " کار به فردا رفت چون امروز جا نبود: " + r.pushed.slice(0, 3).map((p) => "«" + p.title + "»").join("، "));
+    if (!parts.length) return "چیزی برای جابه‌جایی پیدا نکردم.";
+    return parts.join(". ") + ". اگر درست نیست بگو «لغو جابه‌جایی».";
+  }
+  function undoReplan() {
+    if (!S.lastReplan || !S.lastReplan.snapshot) return "جابه‌جایی‌ای برای لغو نیست.";
+    const map = {};
+    S.lastReplan.snapshot.forEach((s) => { map[s.id] = s; });
+    S.tasks.forEach((x) => { const s = map[x.id]; if (s) { x.due = s.due; x.time = s.time; } });
+    S.lastReplan = null; save(); refresh();
+    return "برنامه به حالت قبل برگشت.";
+  }
+
+  /* ================= حافظهٔ بلندمدت ================= */
+  function memList() { if (!Array.isArray(S.mem)) S.mem = []; return S.mem; }
+  function memAdd(o) {
+    const list = memList();
+    const m = Object.assign({
+      id: "m" + Date.now() + Math.floor(Math.random() * 99),
+      kind: "commitment", text: "", taskId: null, due: today(),
+      status: "open", askedAt: null, createdAt: Date.now()
+    }, o || {});
+    list.push(m); save(); return m;
+  }
+  function memSync() {
+    const t = today();
+    memList().forEach((m) => {
+      if (!m.taskId) return;
+      const task = S.tasks.find((x) => x.id === m.taskId);
+      if (!task) return;
+      if (task.done && m.status !== "done") { m.status = "done"; m.closedAt = t; }
+      if (!task.done && m.status === "done") m.status = "open";
+    });
+    S.tasks.forEach((x) => {
+      if (x.done || !x.due || x.due >= t) return;
+      if (memList().some((m) => m.taskId === x.id)) return;
+      memAdd({ taskId: x.id, text: x.title, due: x.due });
+    });
+    save();
+  }
+  function memOpen() { return memList().filter((m) => m.status === "open"); }
+  const relPast = (iso) => {
+    const d = diffDays(iso, today());
+    if (d <= 1) return "دیروز";
+    if (d <= 6) return fa(d) + " روز پیش";
+    if (d <= 13) return "هفتهٔ پیش";
+    return fa(Math.round(d / 7)) + " هفته پیش";
+  };
+  function memPendingAsk() {
+    const t = today();
+    return memOpen().filter((m) => m.due < t).filter((m) => !m.askedAt || diffDays(m.askedAt, t) >= 3);
+  }
+  function memLine() {
+    const p = memPendingAsk();
+    if (!p.length) return "";
+    return relPast(p[0].due) + " گفتی «" + p[0].text + "»؛ انجامش دادی؟";
+  }
+  function askMemory(silent) {
+    const p = memPendingAsk();
+    if (!p.length) return null;
+    const m = p[0];
+    S.memAskId = m.id;
+    m.askedAt = today();
+    save();
+    const say = relPast(m.due) + " گفتی «" + m.text + "»؛ انجامش دادی؟";
+    if (!silent) addMessage("assistant", say, [
+      { label: "آره انجام دادم", fn: () => handleCommand("آره انجام دادم") },
+      { label: "نشد، فردا یادم بیار", fn: () => handleCommand("نشد فردا یادم بیار") }
+    ]);
+    return { say };
+  }
+  function memAnswer(text) {
+    const t = norm(text);
+    const yes = /^(آره|بله|اره|اوکی|انجام دادم|انجام شد|کردم|همین|زدم|بستنش کردم)/.test(t);
+    const no = /^(نه|خیر|نشد|نکردم|فرصت نشد|یادم رفت)|نشد|یادم رفت|نکردم/.test(t);
+    if (!yes && !no) return null;
+    const m = memList().find((x) => x.id === S.memAskId) || memOpen()[0];
+    if (!m) return null;
+    const task = m.taskId ? S.tasks.find((x) => x.id === m.taskId) : null;
+    S.memAskId = null;
+    if (yes) {
+      if (task) task.done = true;
+      m.status = "done"; m.closedAt = today(); save(); refresh();
+      return { say: "آفرین! «" + m.text + "» را بستم و از فهرست پیگیری برداشتم. حالا بقیهٔ امروز چه خبر؟" };
+    }
+    if (task) { task.due = addDays(today(), 1); task.time = ""; }
+    m.status = "open"; m.due = addDays(today(), 1); m.askedAt = today(); save(); refresh();
+    return {
+      say: "اشکالی ندارد، همین برای من هم مهم است. «" + m.text + "» را برای فردا گذاشتم و خودم یادت می‌اندازم.",
+      actions: [{ label: "برنامه امروز", fn: () => handleCommand("برنامه امروز") }]
+    };
+  }
+  function memReport() {
+    const open = memOpen();
+    const done = memList().filter((m) => m.status === "done");
+    if (!open.length && !done.length) return "حافظه‌ام خالی است. هر کاری که به من بسپاری نگه می‌دارم و پیگیری می‌کنم.";
+    let s = "";
+    if (open.length) s += "این‌ها را به خاطر دارم و پیگیری می‌کنم: " + open.slice(0, 5).map((m) => "«" + m.text + "» (" + fmtFa(m.due) + ")").join("، ") + ". ";
+    if (done.length) s += fa(done.length) + " کار هم بسته شد.";
+    return s.trim();
+  }
+  function memRemember(title, due, taskId) { return memAdd({ text: title, due: due || today(), taskId: taskId || null }); }
+  function memForget(id) {
+    S.mem = memList().filter((m) => m.id !== id);
+    save(); refresh();
+    return "پاک شد.";
+  }
+  function memClearClosed() {
+    S.mem = memList().filter((m) => m.status !== "done");
+    save(); refresh();
+    return "حافظهٔ بسته‌شده پاک شد.";
+  }
+
+  /* ---------- گفتگو ---------- */
+  function addMessage(role, text, actions, opts) {
+    S.msgs.push({ role, text, at: Date.now() });
+    if (S.msgs.length > 80) S.msgs = S.msgs.slice(-80);
+    save();
+    renderTalk(actions);
+    if (role === "assistant" && !(opts && opts.silent)) speakIfAuto(text);
+  }
+
+  function renderTalk(actions) {
+    const box = $("#talkBox");
+    if (!box) return;
+    const muted = !S.settings.autoplay;
+    box.innerHTML = S.msgs.slice(-14).map((m) => `
+      <div class="msg ${m.role === "user" ? "u" : "a"}">
+        <span class="who">${m.role === "user" ? "ش" : "د"}</span>
+        <div><p>${escapeHtml(m.text)}</p>${m.role === "assistant" && !muted ? "" : ""}</div>
+      </div>`).join("");
+    if (actions && actions.length) {
+      const last = box.lastElementChild;
+      if (last) {
+        const acts = document.createElement("div");
+        acts.className = "acts";
+        actions.forEach((a) => {
+          const b = document.createElement("button");
+          b.className = "btn sm";
+          b.textContent = a.label;
+          b.addEventListener("click", a.fn);
+          acts.appendChild(b);
+        });
+        last.querySelector("div").appendChild(acts);
+      }
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+
+  let typingEl = null;
+  function showTyping() {
+    const box = $("#talkBox");
+    if (!box) return;
+    removeTyping();
+    typingEl = document.createElement("div");
+    typingEl.className = "msg a typing";
+    typingEl.innerHTML = '<span class="who">د</span><div><i></i><i></i><i></i></div>';
+    box.appendChild(typingEl);
+    box.scrollTop = box.scrollHeight;
+  }
+  function removeTyping() {
+    if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+    typingEl = null;
+  }
+
+  /* ---------- کارها ---------- */
+  function createTask(title, cat, due, extra) {
+    const task = Object.assign({
+      id: "t" + Date.now() + Math.floor(Math.random() * 99),
+      title, cat: cat || guessCat(title), done: false, due: due || today(),
+      time: "", mins: 0, createdAt: today(), source: "assistant"
+    }, extra || {});
+    S.tasks.unshift(task);
+    save();
+    return task;
+  }
+
+  /* ---------- استخراج اطلاعات از متن ---------- */
+  const WEEKDAYS = { "شنبه": 6, "یکشنبه": 0, "دوشنبه": 1, "سه شنبه": 2, "سه‌شنبه": 2, "چهارشنبه": 3, "پنجشنبه": 4, "پنج شنبه": 4, "جمعه": 5 };
+  function extractDate(text) {
+    const t = norm(text);
+    if (/پس فردا/.test(t)) return { iso: addDays(today(), 2), label: "پس‌فردا" };
+    if (/فردا/.test(t)) return { iso: addDays(today(), 1), label: "فردا" };
+    if (/امشب|امروز/.test(t)) return { iso: today(), label: "امروز" };
+    if (/هفته بعد|هفته آینده/.test(t)) return { iso: addDays(today(), 7), label: "هفته بعد" };
+    if (/آخر هفته/.test(t)) return { iso: addDays(today(), (5 - new Date().getDay() + 7) % 7 || 5), label: "آخر هفته" };
+    for (const w of Object.keys(WEEKDAYS)) {
+      if (t.includes(w)) {
+        const target = WEEKDAYS[w];
+        const cur = new Date().getDay();
+        let delta = (target - cur + 7) % 7;
+        if (delta === 0) delta = 7;
+        return { iso: addDays(today(), delta), label: w };
+      }
+    }
+    const iso = t.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (iso) return { iso: iso[1] + "-" + String(iso[2]).padStart(2, "0") + "-" + String(iso[3]).padStart(2, "0"), label: "تاریخ داده‌شده" };
+    const jal = parseFaDate(t.replace(/[^\d/\- ]/g, " "));
+    if (jal && /\d{4}/.test(t)) return { iso: jal, label: "تاریخ شمسی" };
+    return null;
+  }
+  function extractTime(text) {
+    const t = norm(text);
+    let m = t.match(/ساعت\s*(\d{1,2})(?::(\d{1,2}))?/);
+    if (!m) m = t.match(/\b(\d{1,2}):(\d{2})\b/);
+    if (!m) return null;
+    let h = Number(m[1]); const mm = m[2] ? Number(m[2]) : 0;
+    if (/عصر|بعد از ظهر|شب/.test(t) && h < 12) h += 12;
+    if (h > 23 || mm > 59) return null;
+    return String(h).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+  }
+  function extractCategory(text) {
+    const t = norm(text);
+    for (const c of S.cats) if (t.includes(c.name)) return c.id;
+    return null;
+  }
+  function cleanTitle(text) {
+    let t = norm(text);
+    t = t.replace(/^(لطفا|میشه|می‌شه|میتونی|می‌تونی|خواهشا|خواهش می‌کنم)\s+/g, "");
+    t = t.replace(/(یادم بذار|یادآوری کن|یاد آوری کن|اضافه کن|ثبت کن|برام بنویس|بنویس|تسک|وظیفه|کار جدید|باید|لازمه|انجام بده)\s*/g, " ");
+    t = t.replace(/(در دسته|به دسته|دسته)\s+[\u0600-\u06FF ]+$/g, " ");
+    t = t.replace(/(امروز|فردا|پس فردا|پس‌فردا|هفته بعد|آخر هفته)/g, " ");
+    t = t.replace(/ساعت\s*\d{1,2}(:\d{1,2})?/g, " ");
+    t = t.replace(/\b\d{1,2}:\d{2}\b/g, " ");
+    t = t.replace(/(شنبه|یکشنبه|دوشنبه|سه شنبه|سه‌شنبه|چهارشنبه|پنجشنبه|پنج شنبه|جمعه)/g, " ");
+    t = t.replace(/[«»"']/g, " ");
+    return t.replace(/\s+/g, " ").trim();
+  }
+
+  /* ---------- اجرای اکشن‌ها ---------- */
+  function applyActions(actions) {
+    const done = [];
+    (actions || []).forEach((a) => {
+      if (!a || !a.type) return;
+      if (a.type === "add_task" && a.title) {
+        const due = a.due ? (parseDue(a.due) || today()) : today();
+        const cat = S.cats.find((c) => c.name === a.category) ? S.cats.find((c) => c.name === a.category).id : guessCat(a.title);
+        const t = createTask(cleanTitle(a.title) || a.title, cat, due, { time: a.time || "" });
+        done.push(t);
+      } else if (a.type === "complete_task" && a.query) {
+        const q = norm(a.query);
+        const target = S.tasks.find((x) => !x.done && norm(x.title).includes(q)) || S.tasks.find((x) => !x.done);
+        if (target) { target.done = true; save(); done.push(target); }
+      } else if (a.type === "delete_task" && a.query) {
+        const q = norm(a.query);
+        const before = S.tasks.length;
+        S.tasks = S.tasks.filter((x) => !norm(x.title).includes(q));
+        if (S.tasks.length !== before) save();
+      } else if (a.type === "create_category" && a.name) {
+        const nm = cleanCatName(a.name);
+        if (nm && !S.cats.some((c) => c.name === nm)) addCategory(nm);
+      } else if (a.type === "replan") {
+        const r = replanDay();
+        done.push({ replan: true, moved: r.moved.length, pushed: r.pushed.length });
+      } else if (a.type === "log_period") {
+        if (periodActive()) { S.period.lastStart = today(); S.period.logs.push({ date: today(), type: a.kind === "end" ? "end" : "start", symptoms: S.period.symptoms.slice() }); save(); }
+      }
+    });
+    return done;
+  }
+
+  /* ---------- موتور محلی فهم زبان ---------- */
+  const TASK_VERBS = /(یادم بذار|یادآوری|یاد اوری|اضافه کن|ثبت کن|برام بنویس|باید|لازمه|انجام بده|تسک|وظیفه|کار جدید|برنامه ریزی|یادت نره)/;
+  const QUESTION = /(\؟|\?|چرا|چطور|چگونه|چیه|کیه|کجا|کی |چند|آیا|می‌شه|میشه|می‌تونی|می تونی|هستی)/;
+
+  function localBrain(raw) {
+    const t = norm(raw);
+    const low = t.toLowerCase();
+
+    /* پاسخ به پیگیری حافظه */
+    if (S.memAskId) { const ans = memAnswer(raw); if (ans) return ans; }
+
+    /* حافظه */
+    if (/(حافظه|یادت هست|یادت مونده|چی یادت|تعهد|پیگیری هام|پیگیری‌هام)/.test(t) && !TASK_VERBS.test(t)) {
+      return { say: memReport() };
+    }
+
+    /* لغو بازچینش */
+    if (/(لغو جابه|جابه جایی رو لغو|جابجایی رو لغو|برگردون|حالت قبل|undo)/.test(t)) return { say: undoReplan() };
+
+    /* قطع صدا */
+    if (/(ساکت|خفه شو|بس کن|حرف نزن|صداتو قطع|خفه)/.test(t)) {
+      return { say: "چشم، ساکت می‌شم. هر وقت خواستی «با من حرف بزن» بگو.", mute: true };
+    }
+
+    /* توهین یا احساس */
+    if (/(خنگی|احمق|کودن|بی شعور|کند ذهن|گنگ|مسخره|دیوونه|دیوانه|مزخرف|بیخود)/.test(t)) {
+      return { say: pick([
+        "حق داری ناراحت باشی؛ من تازه دارم یاد می‌گیرم. بگو دقیقاً کجا اشتباه کردم که همان را درست کنم.",
+        "عذر می‌خواهم اگر بد جواب دادم. بگو منظورت چه بود، این‌بار درست می‌فهمم.",
+        "پذیرفتنش برایم مهم‌تر از توجیه است: اشتباه از من بود. یک بار دیگر بگو چه کاری لازم داری."
+      ]) };
+    }
+    if (/(دوستت دارم|قربونت|عاشقتم|خوبی|مهربون)/.test(t)) {
+      return { say: "لطف داری. من هم اینجام که کارهایت را راحت‌تر کنم. الان چه کاری در اولویتت است؟" };
+    }
+    if (/(خسته|کلافه|استرس|ناراحت|عصبی|حالم خوب نیست|انگیزه ندارم|بی حال)/.test(t)) {
+      return { say: "متأسفم که این‌طوری‌ای. بیا فشار را کم کنیم: کارها را به سه دسته «امروز، این هفته، بعداً» تقسیم می‌کنم تا فقط سه کار برای امروز بمانَد. می‌خواهی همین کار را بکنم؟", actions: [{ label: "بله، سبکش کن", fn: () => handleCommand("برنامه امروز را سبک کن") }] };
+    }
+
+    /* احوال‌پرسی و هویت */
+    if (/(چطوری|حالت چطوره|خوبی\؟|خوبی$)/.test(t)) return { say: "خوبم، ممنون که پرسیدی. تو چطوری؟ و امروز چه چیزی بیشتر ذهنت را درگیر کرده؟" };
+    if (/(تو کی هستی|اسمت چیه|اسم تو|کی هستی|خودت را معرفی|معرفی کن)/.test(t)) {
+      return { say: "من دستیار شخصی تو هستم؛ کارهایت را می‌نویسم، دسته‌بندی می‌کنم، برنامه روزانه می‌چینم و با صدا برایت می‌خوانم. اگر هوش مصنوعی وصل باشد، گفتگویم هم طبیعی‌تر می‌شود." };
+    }
+    if (/(چیکار میتونی|چه کارایی|چه کاری میتونی|قابلیت|امکاناتت|کمکم کن چی)/.test(t)) {
+      return { say: "این کارها را می‌توانم: ثبت و دسته‌بندی کار، چیدن برنامه روز، یادآوری با تاریخ و ساعت، تیک زدن و حذف کار، گزارش روزانه، ساختن دسته جدید، یاد گرفتن قاعده («همیشه فاکتور را در دسته مالی بگذار»)، و اگر حساب شخصی بانوان باشد مدیریت چرخه." };
+    }
+    if (/(ساعت چند|چه ساعتی|تاریخ امروز|چندم|امروز چندمه)/.test(t)) {
+      const now = new Date();
+      return { say: "الان ساعت " + fa(now.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })) + " و " + fmtFaFull(today()) + " است." };
+    }
+
+    /* یادگیری قاعده */
+    const lm = t.match(/^(?:همیشه|از این به بعد|یاد بگیر)\s+(.+?)\s+(?:را|رو)\s+(?:در|به)\s+دسته\s+(.+)$/);
+    if (lm) {
+      const key = lm[1].trim(), catName = cleanCatName(lm[2]);
+      let cat = S.cats.find((c) => c.name === catName);
+      if (!cat) { const nid = addCategory(catName); cat = S.cats.find((c) => c.id === nid); }
+      S.rules = (S.rules || []).filter((r) => r.pat !== key);
+      S.rules.push({ pat: key, cat: cat.id, at: today() });
+      save(); refresh();
+      return { say: "یاد گرفتم: از این به بعد هر کاری که «" + key + "» در آن باشد در دسته «" + catById(cat.id).name + "» می‌گذارم." };
+    }
+
+    /* دسته جدید */
+    const cm = t.match(/دسته(?: جدید)?\s*(?:به نام|با نام|:)?\s*([\u0600-\u06FF\w ]{2,22})/);
+    if (cm && /(بساز|ایجاد|جدید|اضافه)/.test(t)) {
+      const name = cleanCatName(cm[1]);
+      if (S.cats.some((c) => c.name === name)) return { say: "دسته «" + name + "» از قبل هست. اسم دیگری بگو یا همان را استفاده کنم." };
+      addCategory(name); refresh();
+      return { say: "دسته «" + name + "» ساخته شد. از این به بعد کارهای مربوط به آن را همین‌جا می‌گذارم." };
+    }
+
+    /* انجام‌شدن */
+    if (/(انجام شد|انجام دادم|تیک بزن|تمام شد|تمومش کردم|همون رو انجام)/.test(t)) {
+      const key = cleanTitle(t.replace(/(انجام شد|انجام دادم|تیک بزن|تمام شد|تمومش کردم|رو|را|همون)/g, " "));
+      const target = (key && S.tasks.find((x) => !x.done && norm(x.title).includes(key))) || S.tasks.find((x) => !x.done);
+      if (target) { target.done = true; save(); refresh(); return { say: "«" + target.title + "» انجام‌شده ثبت شد. آفرین!" }; }
+      return { say: "کار بازی پیدا نکردم که تیک بزنم. اسمش را دقیق‌تر بگو یا در صفحه کارها تیک بزن." };
+    }
+
+    /* حذف */
+    if (/(حذف کن|پاک کن|پاکش کن|حذفش کن)/.test(t)) {
+      const key = cleanTitle(t.replace(/(حذف کن|پاک کن|پاکش کن|حذفش کن|رو|را)/g, " "));
+      const before = S.tasks.length;
+      S.tasks = S.tasks.filter((x) => !(key && norm(x.title).includes(key)));
+      if (S.tasks.length !== before) { save(); refresh(); return { say: "حذف شد." }; }
+      return { say: "چیزی با این عنوان پیدا نکردم. دقیق‌تر بگو کدام کار را حذف کنم." };
+    }
+
+    /* گزارش */
+    if (/(گزارش|خلاصه|رپورت)/.test(t) && !/گزارش فروش|گزارش مالی/.test(t)) {
+      return { say: dailySummary(), actions: [{ label: "گزارش کامل", fn: () => go("report") }] };
+    }
+
+    /* بازچینش خودکار روز (جلسه عقب افتاد، برنامه به هم خورد) */
+    if (/(به هم خورد|به هم ریخت|عقب افتاد|عقب افتاده|جلسه.*(عقب|تغییر|کنسل)|جابه جا|جابجا|بازچین|باز چین|دوباره بچین|دوباره چین|مجدد بچین|شیفت بده|تغییر برنامه|برنامه.*(عوض|عقب|تغییر))/.test(t)) {
+      const r = replanDay();
+      refresh();
+      return { say: replanText(r), actions: [{ label: "دیدن برنامه", fn: () => go("tasks") }, { label: "لغو جابه‌جایی", fn: () => handleCommand("لغو جابه‌جایی") }] };
+    }
+
+    /* برنامه روز */
+    if (/(برنامه|اولویت|از کجا شروع|چی کار کنم|سبک|مرتب)/.test(t)) {
+      return { say: planOfDay(), actions: [{ label: "دیدن کارها", fn: () => go("tasks") }] };
+    }
+
+    /* لیست کارها */
+    if (/(کارها|وظایف|لیست|چی دارم|چیا دارم)/.test(t) && !TASK_VERBS.test(t)) {
+      const open = S.tasks.filter((x) => !x.done);
+      if (!open.length) return { say: "هیچ کار بازی نداری. اولین کار امروزت را بگو تا ثبت کنم." };
+      return { say: "کارهای باز تو: " + open.slice(0, 6).map((x) => "«" + x.title + "»").join("، ") + (open.length > 6 ? " و " + fa(open.length - 6) + " مورد دیگر." : "."), actions: [{ label: "همه کارها", fn: () => go("tasks") }] };
+    }
+
+    /* چرخه */
+    if (/(پریود|قاعدگی|چرخه|عادت ماهانه)/.test(t)) {
+      if (!periodActive()) return { say: S.profile.gender !== "female" ? "مدیریت چرخه مخصوص حساب شخصی بانوان است و در حساب تو فعال نیست." : "مدیریت چرخه فقط در حساب شخصی فعال می‌شود؛ از تنظیمات نوع حساب را شخصی کن." };
+      if (/(شروع شد|شروع پریود|پریود شدم)/.test(t)) { applyActions([{ type: "log_period" }]); return { say: "ثبت شد. از امروز یک چرخه جدید را می‌شمارم. حالت بهتر است؟" }; }
+      if (!S.period.lastStart) return { say: "برای پیش‌بینی دقیق، تاریخ شروع آخرین پریود را در صفحه چرخه وارد کن.", actions: [{ label: "ثبت تاریخ", fn: () => go("period") }] };
+      const i = cycleInfo(today());
+      return { say: "چرخه‌ات روز " + fa(i.day) + " در مرحله «" + i.phase + "» است؛ شروع بعدی حدود " + fmtFa(i.nextStart) + " (" + fa(i.daysToNext) + " روز دیگر)." + (i.daysToNext <= 3 ? " چند روز قبل از شروع، آب و خواب را بیشتر کن." : ""), actions: [{ label: "چرخه من", fn: () => go("period") }] };
+    }
+
+    /* اشتراک */
+    if (/(اشتراک|پرداخت|تخفیف|قیمت|هزینه|ارتقا)/.test(t)) {
+      return { say: "اشتراک ماهانه ۲٬۰۰۰٬۰۰۰ تومان است و برای اولین خرید با تخفیف ۹۷۰٬۰۰۰ تومان حساب می‌شود (۵۲٪ تخفیف).", actions: [{ label: "صفحه اشتراک", fn: () => go("sub") }] };
+    }
+
+    /* سلام و خوش‌آمد */
+    if (/^(سلام|درود|صبح بخیر|ظهر بخیر|عصر بخیر|شب بخیر|هی|های|سلام علیکم)/.test(t)) {
+      const hour = new Date().getHours();
+      const part = hour < 12 ? "صبح بخیر" : hour < 17 ? "ظهر بخیر" : hour < 21 ? "عصر بخیر" : "شب بخیر";
+      return { say: part + " " + (S.profile.name || "دوست من") + "! " + dailySummary() + " از کجا شروع کنیم؟" };
+    }
+    if (/(ممنون|مرسی|دستت درد نکنه|قربونت|لطف کردی|عالی بود)/.test(t)) return { say: "خواهش می‌کنم. کار دیگری هست که کمکت کنم؟" };
+    if (/(بله|آره|باشه|اوکی|درسته|قبول)/.test(t) && t.length < 12) return { say: "عالی. بگو ادامه چه کاری را انجام بدهم؟" };
+    if (/(نه|خیر|فعلا نه|بعدا)/.test(t) && t.length < 12) return { say: "باشه، هر وقت خواستی بگو." };
+
+    /* افزودن کار */
+    if (TASK_VERBS.test(t) || /(به کارهام اضافه|برایم ثبت|برام ثبت)/.test(t)) {
+      const d = extractDate(t);
+      const time = extractTime(t);
+      const cat = extractCategory(t);
+      const title = cleanTitle(t) || t;
+      if (!d) {
+        S.pending = { kind: "due", draft: { title, cat, time } };
+        save();
+        return { say: "«" + title + "» را نوشتم. برای چه روزی بگذارم؟ امروز، فردا، یا تاریخ دقیق؟" };
+      }
+      const task = createTask(title, cat, d.iso, { time: time || "" });
+      refresh();
+      const catName = catById(task.cat).name;
+      let msg = "ثبت شد: «" + task.title + "» در دسته «" + catName + "» برای " + fmtFa(d.iso);
+      if (time) msg += " ساعت " + fa(time);
+      msg += ".";
+      if (!cat && catName === "شخصی") msg += " اگر دسته‌اش را می‌خواهی عوض کنم، اسم دسته را بگو.";
+      return { say: msg, actions: [{ label: "دیدن کارها", fn: () => go("tasks") }] };
+    }
+
+    /* سؤال نامشخص */
+    if (QUESTION.test(t)) {
+      return { say: pick([
+        "سؤالت را کامل گرفتم ولی مطمئن نیستم منظورت را درست فهمیده باشم. می‌خواهی کار جدیدی ثبت کنم، برنامه امروز را بگویم، یا درباره «" + (t.split(" ").slice(0, 4).join(" ")) + "» حرف بزنیم؟",
+        "برای اینکه دقیق کمکت کنم، یک نکته بگو: این جمله درباره یک کار است یا درباره گزارش امروز؟"
+      ]), actions: [{ label: "کار جدید", fn: () => handleCommand("یادم بذار ...") }, { label: "برنامه امروز", fn: () => handleCommand("برنامه امروز") }] };
+    }
+
+    /* پیش‌فرض: گفتگوی محترمانه، بدون ساختن کار الکی */
+    if (t.split(" ").length <= 4) {
+      return { say: pick([
+        "متوجه شدم. برای اینکه دقیق ثبتش کنم بگو: این یک کار است یا فقط داشتی فکر می‌کردی؟",
+        "شنیدم. می‌خواهی همین را به عنوان کار ثبت کنم یا فقط صحبت می‌کنیم؟"
+      ]), actions: [{ label: "بله، کار است", fn: () => handleCommand("یادم بذار " + raw) }, { label: "نه، فقط گفتگو", fn: () => addMessage("assistant", "باشه. من گوش می‌دهم؛ هرچه خواستی بگو.") }] };
+    }
+    return {
+      say: pick([
+        "این را کامل ثبت نکردم چون مطمئن نبودم کار است یا نه. اگر کار است بگو «یادم بذار " + t.slice(0, 40) + "».",
+        "می‌خواهی این را به عنوان کار ذخیره کنم؟ اگر بله، بگو برای چه روزی."
+      ]),
+      actions: [{ label: "ثبت به عنوان کار", fn: () => handleCommand("یادم بذار " + raw) }]
+    };
+  }
+
+  /* ---------- اتصال به هوش مصنوعی واقعی (اختیاری) ---------- */
+  const AI_PROVIDERS = {
+    off:        { label: "خاموش (مغز داخلی)", base: "" },
+    gemini:     { label: "Google Gemini (کلید رایگان)", base: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-2.0-flash" },
+    openrouter: { label: "OpenRouter", base: "https://openrouter.ai/api/v1", model: "google/gemini-2.0-flash-001" },
+    openai:     { label: "OpenAI", base: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+    groq:       { label: "Groq", base: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
+    avalai:     { label: "AvalAI — ایرانی، بدون فیلترشکن", base: "https://api.avalai.ir/v1", model: "gpt-4o-mini" },
+    custom:     { label: "سرویس سازگار با OpenAI (Base URL)", base: "", model: "" }
+  };
+  function aiReady() {
+    const a = S.ai || {};
+    return !!(a.provider && a.provider !== "off" && a.key && (a.model || AI_PROVIDERS[a.provider].model));
+  }
+  function aiSystemPrompt() {
+    const open = S.tasks.filter((x) => !x.done);
+    return [
+      "تو «دستیار» هستی؛ یک دستیار شخصی فارسی‌زبان، گرم، مختصر و کارآمد، مثل یک دستیار انسانیِ حرفه‌ای.",
+      "همیشه فارسی و محاوره‌ای جواب بده. جمله‌ها کوتاه باشد چون جواب با صدا هم خوانده می‌شود (حداکثر ۳ جمله، مگر اینکه گزارش بخواهند).",
+      "اگر کاربر فقط حرف می‌زند، مشورت می‌خواهد یا احساسش را می‌گوید، همدلی کن و سؤال دقیق بپرس؛ هرگز از حرف‌های احساسی کار نساز.",
+      "فقط وقتی کاربر صریحاً یک کار خواست، action بساز.",
+      "امروز: " + fmtFaFull(today()) + " (ISO: " + today() + ").",
+      "کاربر: " + (S.profile.name || "بدون نام") + "، جنسیت: " + (S.profile.gender === "male" ? "مرد" : "زن") + "، نقش: " + (S.profile.role || "—") + "، نوع حساب: " + (S.profile.accountType === "org" ? "سازمانی" : "شخصی") + ".",
+      "دسته‌های موجود: " + S.cats.map((c) => c.name).join("، ") + ". اگر لازم بود می‌توانی با action بسازی.",
+      "کارهای باز (خلاصه): " + (open.slice(0, 8).map((x) => x.title + (x.due ? " | " + x.due : "")).join("؛ ") || "هیچ"),
+      periodActive() && S.period.lastStart ? "چرخه: روز " + cycleInfo(today()).day + " مرحله " + cycleInfo(today()).phase + "." : "",
+      "تعهدهای باز (حافظه): " + (memOpen().slice(0, 5).map((m) => m.text + " (" + m.due + ")").join("؛ ") || "ندارد"),
+      "اگر کاربر گفت برنامه‌اش به هم خورد یا جلسه‌ای عقب افتاد، action با type = replan بساز تا بقیهٔ روز را دوباره بچینی.",
+      "قواعد یادگرفته‌شده: " + ((S.rules || []).map((r) => r.pat + "→" + catById(r.cat).name).join("، ") || "ندارد"),
+      "",
+      "پاسخ را فقط به صورت JSON برگردان با این ساختار:",
+      '{"say":"متنی که می‌گویی","actions":[{"type":"add_task","title":"...","due":"2026-12-22","time":"09:00","category":"سلامت"}]}',
+      "action های مجاز: add_task(title,due,time,category)، complete_task(query)، delete_task(query)، create_category(name)، log_period(kind:start|end)، replan. اگر اقدامی لازم نیست actions را [] بگذار.",
+      "due باید تاریخ میلادی ISO (YYYY-MM-DD) باشد. اگر کاربر تاریخ نگفت null بگذار و در say از او بپرس."
+    ].filter(Boolean).join("\n");
+  }
+
+  async function callAI(userText) {
+    const a = S.ai || {};
+    const provider = AI_PROVIDERS[a.provider] || AI_PROVIDERS.off;
+    const model = a.model || provider.model;
+    const base = (a.baseUrl || provider.base || "").replace(/\/$/, "");
+    const sys = aiSystemPrompt();
+    const history = S.msgs.slice(-8).filter((m) => m.role).map((m) => ({ role: m.role === "user" ? "user" : "assistant", text: m.text }));
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
+    try {
+      let url, body, headers = { "Content-Type": "application/json" };
+      if (a.provider === "gemini") {
+        url = base + "/models/" + model + ":generateContent?key=" + encodeURIComponent(a.key);
+        body = {
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: history.map((h) => ({ role: h.role === "assistant" ? "model" : "user", parts: [{ text: h.text }] })),
+          generationConfig: { temperature: 0.75, maxOutputTokens: 900, responseMimeType: "application/json" }
+        };
+      } else {
+        url = base + "/chat/completions";
+        headers.Authorization = "Bearer " + a.key;
+        if (a.provider === "openrouter") { headers["HTTP-Referer"] = location.origin; headers["X-Title"] = "Dastyar"; }
+        body = {
+          model,
+          temperature: 0.75,
+          max_tokens: 900,
+          messages: [{ role: "system", content: sys }].concat(history.map((h) => ({ role: h.role === "assistant" ? "assistant" : "user", content: h.text })))
+        };
+      }
+      const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) {
+        const errTxt = await res.text();
+        throw new Error("HTTP " + res.status + " " + errTxt.slice(0, 160));
+      }
+      const data = await res.json();
+      let out = "";
+      if (a.provider === "gemini") {
+        out = (((data.candidates || [])[0] || {}).content || {}).parts?.map((p) => p.text).join("") || "";
+      } else {
+        out = (((data.choices || [])[0] || {}).message || {}).content || "";
+      }
+      return parseAIActions(out);
+    } catch (e) {
+      clearTimeout(timer);
+      throw e;
+    }
+  }
+
+  function parseAIActions(raw) {
+    let txt = String(raw || "").trim();
+    txt = txt.replace(/^```(?:json)?/i, "").replace(/```$/,"").trim();
+    let obj = null;
+    try { obj = JSON.parse(txt); } catch (e) {
+      const s = txt.indexOf("{"), en = txt.lastIndexOf("}");
+      if (s >= 0 && en > s) { try { obj = JSON.parse(txt.slice(s, en + 1)); } catch (e2) { obj = null; } }
+    }
+    if (obj && (obj.say || obj.actions)) return { say: String(obj.say || "").trim(), actions: Array.isArray(obj.actions) ? obj.actions : [] };
+    return { say: txt, actions: [] };
+  }
+
+  /* ---------- ورودی کاربر ---------- */
+  let lastWasVoice = false;
+  function sendUserMessage(text, fromVoice) {
+    lastWasVoice = !!fromVoice;
+    handleCommand(text);
+  }
+
+  function handleCommand(raw) {
+    const text = String(raw || "").trim();
+    if (!text) return;
+    if (text === "یادم بذار ...") { addMessage("assistant", "بنویس مثلاً: «یادم بذار فردا ساعت ۱۰ با دکتر تماس بگیرم»."); const inp = $("#ask"); if (inp) inp.focus(); return; }
+    addMessage("user", text);
+    showTyping();
+    faceState("thinking");
+    stopSpeak();
+
+    const finish = (res, source) => {
+      removeTyping();
+      faceState("idle");
+      if (res.mute) { stopSpeak(); addMessage("assistant", res.say, res.actions); return; }
+      const done = applyActions(res.actions || []);
+      if (done.length) refresh();
+      addMessage("assistant", res.say || "…", res.actions, { silent: false });
+      if (S.settings.conversation && lastWasVoice) {
+        setTimeout(() => { if (!listening) startListening(); }, Math.min(14000, 1400 + (res.say || "").length * 70));
+      }
+      if (source === "local" && aiReady() && S.ai.fallbackNotice !== false) { /* silent */ }
+    };
+
+    /* ۱) اگر منتظر یک جای خالی هستیم */
+    if (S.pending && S.pending.kind === "due") {
+      const d = extractDate(text);
+      const draft = S.pending.draft || {};
+      if (d) {
+        S.pending = null; save();
+        const task = createTask(draft.title, draft.cat, d.iso, { time: draft.time || extractTime(text) || "" });
+        refresh();
+        finish({ say: "ثبت شد: «" + task.title + "» برای " + fmtFa(d.iso) + (task.time ? " ساعت " + fa(task.time) : "") + "." });
+        return;
+      }
+      if (/(لغو|بیخیال|نمی‌خوام|نمیخوام|فراموش کن)/.test(norm(text))) {
+        S.pending = null; save();
+        finish({ say: "باشه، لغو شد." });
+        return;
+      }
+      S.pending = null; save();
+    }
+
+    /* ۲) هوش مصنوعی واقعی */
+    if (aiReady()) {
+      callAI(text).then((res) => finish(res, "ai")).catch((e) => {
+        console.warn("AI failed", e);
+        toast("اتصال به هوش مصنوعی برقرار نشد؛ با مغز داخلی جواب می‌دهم.", "warn");
+        finish(localBrain(text), "local");
+      });
+      return;
+    }
+
+    /* ۳) مغز داخلی */
+    setTimeout(() => finish(localBrain(text), "local"), 420 + Math.random() * 320);
+  }
+
+  /* ==================== VIEW HELPERS ==================== */
+  function refresh() {
+    try { memSync(); } catch (e) {}
+    const map = { home: renderHome, tasks: renderTasks, calendar: renderCalendar, period: renderPeriod, report: renderReport, sub: renderSub, settings: renderSettings };
+    if (currentView === "period" && !periodActive()) { go("settings"); return; }
+    if (map[currentView]) map[currentView]();
+    syncNav(); buildNotifs();
+  }
+
+  /* ==================== VIEW: HOME ==================== */
+  function renderHome() {
+    const t = today();
+    const open = S.tasks.filter((x) => !x.done);
+    const done = S.tasks.filter((x) => x.done).length;
+    const pct = S.tasks.length ? Math.round((done / S.tasks.length) * 100) : 0;
+    const hour = new Date().getHours();
+    const part = hour < 5 ? "شب بخیر" : hour < 12 ? "صبح بخیر" : hour < 17 ? "ظهر بخیر" : hour < 21 ? "عصر بخیر" : "شب بخیر";
+    const name = S.profile.name || "دوست من";
+    const info = periodActive() && S.period.lastStart ? cycleInfo(t) : null;
+    const overdue = open.filter((x) => x.due && x.due < t).length;
+    const todayCount = open.filter((x) => x.due === t).length;
+    const hasFaVoice = faVoices().length > 0;
+
+    setView(`
+      <section class="hero">
+        <div class="card hero2">
+          <div class="hero-inner">
+            <div>
+              <div class="greet">${fmtFaFull(t)} · ساعت ${fa(new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" }))}</div>
+              <h1 class="hero-title">${part} <em>${escapeHtml(name)}</em>، ${open.length ? fa(open.length) + " کار باز داری." : "کار باز نداری."}</h1>
+              <p class="hero-sub">${escapeHtml(dailySummary())}</p>
+              <div class="row" style="margin-top:14px;flex-wrap:wrap">
+                <button class="btn primary" id="listenHero">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="margin-inline-end:6px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                  با صدا حرف بزنم
+                </button>
+                <button class="btn" id="readBtn">خواندن گزارش امروز</button>
+                ${S.msgs.length ? "" : '<button class="btn ghost" id="startChatBtn">از کجا شروع کنم؟</button>'}
+              </div>
+              ${hasFaVoice ? "" : '<p class="muted" style="margin-top:9px;font-size:10.5px">این مرورگر صدای فارسی ندارد؛ متن را می‌نویسم و در کروم/اج صدا هم پخش می‌شود.</p>'}
+            </div>
+            <div class="stage">
+              ${faceSVG()}
+              <span class="state-chip" id="stateChip" data-s="idle"><i></i>آماده</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tiles">
+        <div class="tile c1">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span>
+          <b>${fa(open.length)}</b><span class="lb">کار باز</span>
+          <span class="tr">${fa(todayCount)} تا برای امروز</span>
+        </div>
+        <div class="tile c2">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <b>${fa(done)}</b><span class="lb">انجام‌شده</span>
+          <span class="tr">${fa(pct)}٪ پیشرفت کل</span>
+        </div>
+        <div class="tile c3">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <b>${fa(overdue)}</b><span class="lb">عقب‌افتاده</span>
+          <span class="tr">${overdue ? "اول این‌ها" : "همه‌چیز مرتب"}</span>
+        </div>
+        <div class="tile c4">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.7-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.3-7 10-7 10z"/></svg></span>
+          <b>${info ? fa(info.daysToNext) : (S.sub.status === "active" ? fa(Math.max(0, diffDays(t, S.sub.renewsAt || t))) : "—")}</b>
+          <span class="lb">${info ? "روز تا چرخه" : "روز تا تمدید"}</span>
+          <span class="tr">${info ? info.phase : subLabel()}</span>
+        </div>
+      </div>
+
+      <div class="chat-card" style="margin-top:14px">
+        <div class="chat-head">
+          <span class="dot"></span>
+          <b>دستیار</b>
+          <span>آنلاین · آماده گفتگو</span>
+          <span class="grow"></span>
+          <button class="rnd" id="speakBtn" aria-label="${speaking ? "قطع صدا" : "خواندن گفتگو"}" title="${speaking ? "قطع صدا" : "خواندن گفتگو"}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">${speaking ? '<rect x="7" y="6" width="3.6" height="12" rx="1.2"/><rect x="13.4" y="6" width="3.6" height="12" rx="1.2"/>' : '<path d="M9 6.5v11l9-5.5z"/>'}</svg>
+          </button>
+        </div>
+        <div class="talk" id="talkBox"></div>
+        <div class="composer">
+          <button class="rnd mic" id="micBtn" aria-pressed="false" aria-label="میکروفن">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+          <input id="ask" type="text" placeholder="با دستیار حرف بزن یا بنویس…" aria-label="پیام به دستیار" />
+          <button class="rnd send" id="sendBtn" aria-label="ارسال">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+        </div>
+        <div class="sugg">
+          <button data-sugg="برنامه امروز">برنامه امروز</button>
+          <button data-sugg="یادم بذار فردا ساعت ۱۰ با دکتر تماس بگیرم">افزودن کار</button>
+          <button data-sugg="چی کار دارم؟">کارهایم</button>
+          <button data-sugg="گزارش امروز">گزارش</button>
+          ${periodActive() ? '<button data-sugg="وضعیت چرخه من">چرخه</button>' : ""}
+          <button data-sugg="قیمت اشتراک">اشتراک</button>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>میان‌بر</h2></div>
+      <div class="quick-grid">
+        <button class="quick" data-quick="task">
+          <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          <b>کار جدید</b><span>با تاریخ و ساعت</span>
+        </button>
+        <button class="quick" data-quick="tasks">
+          <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span>
+          <b>همه کارها</b><span>${fa(open.length)} کار باز</span>
+        </button>
+        <button class="quick" data-quick="calendar">
+          <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <b>تقویم</b><span>نمای ماهانه شمسی</span>
+        </button>
+        <button class="quick" data-quick="report">
+          <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-6 3 4 4-6"/></svg></span>
+          <b>گزارش روز</b><span>آماده خواندن با صدا</span>
+        </button>
+      </div>
+
+      <div class="sec-h"><h2>کارهای امروز</h2><button class="more" onclick="__go('tasks')">همه کارها ←</button></div>
+      <div class="card" style="padding:6px 16px">
+        ${S.tasks.length === 0 ? `<div class="empty">هنوز کاری ثبت نشده — از کادر بالا یا میکروفن شروع کن.</div>`
+          : S.tasks.slice(0, 5).map((x) => taskRow(x)).join("")}
+      </div>
+
+      <div class="row" style="margin-top:10px;flex-wrap:wrap">
+        <button class="btn sm" id="replanBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end:5px"><path d="M20 11a8 8 0 1 0-3 6"/><path d="M20 5v6h-6"/></svg>
+          بازچینش هوشمند روز
+        </button>
+        <button class="btn sm ghost" id="undoReplan" ${S.lastReplan ? "" : "hidden"}>لغو جابه‌جایی</button>
+        <span class="muted" style="font-size:10.5px">اگر جلسه‌ای عقب افتاد، بقیهٔ کارهای امروز را خودم جا می‌دهم.</span>
+      </div>
+
+      ${memoryCard()}
+      ${periodActive() ? periodMiniCard() : ""}
+    `);
+    renderTalk();
+    wireHome();
+  }
+
+  function subLabel() {
+    if (S.sub.status === "active") return "فعال تا " + fmtFa(S.sub.renewsAt || today());
+    if (S.sub.status === "trial") return "آزمایشی · " + fa(Math.max(0, diffDays(today(), S.sub.trialEndsAt || today()))) + " روز";
+    return "فعال نیست";
+  }
+
+  function memoryCard() {
+    const open = memOpen();
+    if (!open.length) return "";
+    const t = today();
+    return `
+      <div class="sec-h"><h2>حافظهٔ من</h2><span class="muted">${fa(open.length)} پیگیری باز</span></div>
+      <div class="card" style="padding:6px 16px">
+        ${open.slice(0, 4).map((m) => `
+          <div class="row" style="justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap">
+            <div style="min-width:0;flex:1">
+              <b style="font-size:12.5px">${escapeHtml(m.text)}</b>
+              <div class="muted" style="font-size:10.5px">${fmtFa(m.due)}${m.due < t ? " · " + relPast(m.due) : ""}${m.due < t ? " · پیگیری" : ""}</div>
+            </div>
+            <div class="row" style="gap:6px">
+              <button class="btn sm" data-memdone="${m.id}">انجام شد</button>
+              <button class="btn sm ghost" data-memtom="${m.id}">فردا</button>
+            </div>
+          </div>`).join("")}
+        ${open.length > 4 ? `<div class="muted" style="padding:8px 0">و ${fa(open.length - 4)} مورد دیگر…</div>` : ""}
+      </div>`;
+  }
+
+  function periodMiniCard() {
+    const i = S.period.lastStart ? cycleInfo(today()) : null;
+    return `
+      <div class="sec-h"><h2>چرخه من</h2><button class="more" onclick="__go('period')">جزئیات ←</button></div>
+      <div class="card row" style="justify-content:space-between;padding:16px">
+        <div>
+          <b style="font-size:13px">${i ? i.phase : "بدون داده"}</b>
+          <div class="muted">${i ? "روز " + fa(i.day) + " از چرخه · شروع بعدی " + fmtFa(i.nextStart) : "تاریخ شروع را ثبت کنید"}</div>
+        </div>
+        <button class="btn sm" onclick="__logPeriodToday()">پریود امروز شروع شد</button>
+      </div>`;
+  }
+
+  function taskRow(x) {
+    const late = !x.done && x.due && x.due < today();
+    return `<div class="task" data-task="${x.id}" aria-checked="${x.done}" tabindex="0" role="checkbox">
+      <span class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <div class="t-t">${escapeHtml(x.title)}</div>
+        <div class="t-m">${catPill(x.cat)}<span class="muted">${x.due ? (late ? "عقب‌افتاده · " : "") + fmtFa(x.due) : ""}${x.time ? " · " + fa(x.time) : ""}</span></div>
+      </div>
+      <button class="del" data-del="${x.id}" aria-label="حذف کار" title="حذف">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+    </div>`;
+  }
+
+  function wireHome() {
+    const ask = $("#ask");
+    const send = () => { const v = ask.value.trim(); if (!v) return; ask.value = ""; sendUserMessage(v, false); };
+    if (ask) {
+      $("#sendBtn").addEventListener("click", send);
+      ask.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+      setTimeout(() => { try { ask.focus({ preventScroll: true }); } catch (e) {} }, 80);
+    }
+    const sp = $("#speakBtn");
+    if (sp) sp.addEventListener("click", () => {
+      if (speaking) { stopSpeak(); return; }
+      const last = S.msgs.filter((m) => m.role === "assistant").slice(-1)[0];
+      speak(last ? last.text : dailySummary());
+    });
+    const rb = $("#readBtn");
+    if (rb) rb.addEventListener("click", () => speak(dailySummary()));
+    const lh = $("#listenHero");
+    if (lh) lh.addEventListener("click", startListening);
+    const sc = $("#startChatBtn");
+    if (sc) sc.addEventListener("click", () => sendUserMessage("از کجا شروع کنم؟", false));
+    $$(".sugg button").forEach((b) => b.addEventListener("click", () => sendUserMessage(b.dataset.sugg, false)));
+    $$("[data-quick]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.quick;
+      if (k === "task") { go("tasks"); setTimeout(() => { const i = $("#newTask"); if (i) i.focus(); }, 200); }
+      else go(k);
+    }));
+    const mic = $("#micBtn");
+    if (mic) mic.addEventListener("click", startListening);
+    const rp = $("#replanBtn");
+    if (rp) rp.addEventListener("click", () => sendUserMessage("برنامهٔ امروز به هم خورد، بقیه را جابه‌جا کن", false));
+    const ur = $("#undoReplan");
+    if (ur) ur.addEventListener("click", () => sendUserMessage("لغو جابه‌جایی", false));
+    $$("[data-memdone]").forEach((b) => b.addEventListener("click", () => { S.memAskId = b.dataset.memdone; sendUserMessage("آره انجام دادم", false); }));
+    $$("[data-memtom]").forEach((b) => b.addEventListener("click", () => { S.memAskId = b.dataset.memtom; sendUserMessage("نشد فردا یادم بیار", false); }));
+    wireTaskRows();
+  }
+
+  function wireTaskRows() {
+    $$(".task").forEach((row) => {
+      const toggle = () => {
+        const id = row.dataset.task;
+        const t = S.tasks.find((x) => x.id === id);
+        if (!t) return;
+        t.done = !t.done; save();
+        row.setAttribute("aria-checked", String(t.done));
+        toast(t.done ? "انجام شد: " + t.title : "به حالت باز برگشت", t.done ? "ok" : "");
+        refresh();
+      };
+      row.addEventListener("click", (e) => { if (e.target.closest("[data-del]")) return; toggle(); });
+      row.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } });
+    });
+    $$("[data-del]").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = b.dataset.del;
+      S.tasks = S.tasks.filter((x) => x.id !== id); save();
+      toast("کار حذف شد");
+      refresh();
+    }));
+  }
+
+  /* ==================== VIEW: TASKS ==================== */
+  let taskFilter = "open";
+  function renderTasks() {
+    const open = S.tasks.filter((x) => !x.done);
+    const done = S.tasks.filter((x) => x.done);
+    const list = taskFilter === "open" ? open : taskFilter === "done" ? done : S.tasks;
+    const groups = {};
+    list.forEach((x) => { (groups[x.cat] = groups[x.cat] || []).push(x); });
+
+    setView(`
+      <h1 class="h-title">کارها</h1>
+      <p class="h-sub">${fa(open.length)} باز · ${fa(done.length)} انجام‌شده · ${fa(S.cats.length)} دسته</p>
+
+      <div class="card" style="margin-top:12px">
+        <div class="two" style="gap:7px;flex-wrap:wrap">
+          <input class="inp" id="newTask" placeholder="کار جدید…" style="flex:1;min-width:140px" />
+          <select class="inp" id="newCat" style="width:120px">${S.cats.map((c) => `<option value="${c.id}">${c.name}</option>`).join("")}</select>
+          <input class="inp" id="newDue" placeholder="مهلت: امروز یا فردا" title="تاریخ شمسی مثل ۱۴۰۵/۱۰/۰۵" style="width:170px" />
+          <button class="btn primary" id="addTask">افزودن</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="pill ${taskFilter === "open" ? "acc" : ""}" data-filter="open">باز</button>
+          <button class="pill ${taskFilter === "done" ? "acc" : ""}" data-filter="done">انجام‌شده</button>
+          <button class="pill ${taskFilter === "all" ? "acc" : ""}" data-filter="all">همه</button>
+          <span class="grow"></span>
+          <button class="btn sm ghost" id="newCatBtn">+ دسته جدید</button>
+        </div>
+      </div>
+
+      ${list.length === 0 ? '<div class="card"><div class="empty">کاری در این فیلتر نیست.</div></div>' : Object.keys(groups).map((cid) => `
+        <div class="sec-h"><h2>${catById(cid).name}</h2><span class="pill">${fa(groups[cid].length)}</span></div>
+        <div class="card">${groups[cid].map(taskRow).join("")}</div>`).join("")}
+    `);
+
+    $("#addTask").addEventListener("click", () => {
+      const v = $("#newTask").value.trim();
+      if (!v) { $("#newTask").focus(); return; }
+      const cat = $("#newCat").value;
+      const due = parseDue($("#newDue").value);
+      createTask(v, cat, due);
+      $("#newDue").value = "";
+      toast("کار اضافه شد", "ok");
+      renderTasks();
+    });
+    $("#newTask").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#addTask").click(); });
+    $("#newCatBtn").addEventListener("click", () => {
+      openModal("دسته جدید", `
+        <label class="field"><span>نام دسته</span><input class="inp" id="catName" placeholder="مثلاً: مالیات" /></label>
+        <button class="btn primary lg" style="margin-top:14px;width:100%" id="catSave">ساخت دسته</button>`);
+      $("#catSave").addEventListener("click", () => {
+        const n = $("#catName").value.trim();
+        if (!n) return;
+        addCategory(n); closeModal(); toast("دسته «" + n + "» ساخته شد", "ok"); renderTasks();
+      });
+    });
+    $$("[data-filter]").forEach((b) => b.addEventListener("click", () => { taskFilter = b.dataset.filter; renderTasks(); }));
+    wireTaskRows();
+  }
+
+  /* ==================== VIEW: CALENDAR ==================== */
+  let calOffset = 0;
+
+  function monthGrid(jy, jm, opts) {
+    const o = opts || {};
+    const len = jMonthLen(jy, jm);
+    const first = j2g(jy, jm, 1);
+    const pad = weekdayOf(first);
+    const cells = [];
+    for (let i = 0; i < pad; i++) cells.push('<div class="d empty"></div>');
+    for (let d = 1; d <= len; d++) {
+      const key = j2g(jy, jm, d);
+      const isToday = key === today();
+      let cls = "";
+      if (o.cycle && periodActive() && S.period.lastStart && key >= S.period.lastStart) {
+        const info = cycleInfo(key);
+        if (info) {
+          if (info.day <= info.periodLen) cls = info.start <= today() ? "period" : "predicted";
+          else if (Math.abs(info.day - info.ovu) <= 1) cls = "ovu";
+        }
+      }
+      const hasTask = o.tasks && S.tasks.some((x) => x.due === key && !x.done);
+      cells.push(`<div class="d ${cls} ${isToday ? "today" : ""}" title="${fmtFaFull(key)}" data-day="${key}">${fa(d)}${hasTask ? '<span class="dotm"></span>' : ""}</div>`);
+    }
+    return `
+      <div class="cal">
+        ${J_WEEK.map((w) => `<div class="wd" title="${w}">${w[0]}</div>`).join("")}
+        ${cells.join("")}
+      </div>`;
+  }
+
+  function calTarget() {
+    const now = g2j(new Date());
+    let m = now.jm + calOffset;
+    let y = now.jy + Math.floor((m - 1) / 12);
+    m = ((m - 1) % 12 + 12) % 12 + 1;
+    return { y, m };
+  }
+
+  function renderCalendar() {
+    const { y, m } = calTarget();
+    const monthStart = j2g(y, m, 1);
+    const monthEnd = j2g(y, m, jMonthLen(y, m));
+    const monthTasks = S.tasks.filter((x) => (x.due || "") >= monthStart && (x.due || "") <= monthEnd);
+
+    setView(`
+      <h1 class="h-title">تقویم</h1>
+      <p class="h-sub">کارها، چرخه و روزهای مهم در یک نگاه — تقویم شمسی</p>
+      <div class="card" style="margin-top:12px">
+        <div class="cal-head">
+          <button class="btn sm" id="calPrev">‹ ماه قبل</button>
+          <b>${J_MONTHS[m - 1]} ${fa(y)}</b>
+          <button class="btn sm" id="calNext">ماه بعد ›</button>
+        </div>
+        ${monthGrid(y, m, { cycle: true, tasks: true })}
+        <div class="row" style="margin-top:12px;flex-wrap:wrap">
+          ${periodActive() ? '<span class="pill crit">قاعدگی</span><span class="pill acc">پیش‌بینی</span><span class="pill ok">تخمک‌گذاری</span>' : ""}
+          <span class="pill">کار سررسید</span>
+          <span class="grow"></span>
+          <button class="btn sm ghost" id="calToday">برو به امروز</button>
+        </div>
+      </div>
+      <div class="sec-h"><h2>کارهای ${J_MONTHS[m - 1]}</h2><span class="pill">${fa(monthTasks.length)}</span></div>
+      <div class="card">
+        ${monthTasks.length ? monthTasks.map((x) => taskRow(x)).join("") : '<div class="empty">کاری برای این ماه ثبت نشده.</div>'}
+      </div>
+    `);
+    $("#calPrev").addEventListener("click", () => { calOffset--; renderCalendar(); });
+    $("#calNext").addEventListener("click", () => { calOffset++; renderCalendar(); });
+    $("#calToday").addEventListener("click", () => { calOffset = 0; renderCalendar(); });
+    wireTaskRows();
+  }
+
+  /* ==================== VIEW: PERIOD ==================== */
+  function renderPeriod() {
+    if (!periodActive()) { renderSettings(); return; }
+    const i = S.period.lastStart ? cycleInfo(today()) : null;
+    const symOptions = ["درد شکم", "کمر درد", "سردرد", "خستگی", "نوسان خلق", "جوش", "تهوع", "پرخوابی"];
+    const logs = S.period.logs.slice(-6).reverse();
+
+    setView(`
+      <h1 class="h-title">چرخه من</h1>
+      <p class="h-sub">پیش‌بینی، ثبت علائم و گزارش ماهانه — فقط در حساب شخصی شما</p>
+
+      <div class="card" style="margin-top:12px">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="muted">وضعیت امروز</div>
+            <div style="font-size:17px;font-weight:650">${i ? i.phase : "بدون داده"}</div>
+            <div class="muted">${i ? "روز " + fa(i.day) + " از چرخه " + fa(i.len) + " روزه" : "برای شروع، تاریخ آخرین پریود را وارد کنید"}</div>
+          </div>
+          ${i ? `<div style="text-align:center"><div class="cycle-num">${fa(i.daysToNext)}</div><div class="muted">روز تا شروع بعدی</div><div class="muted">${fmtFa(i.nextStart)}</div></div>` : ""}
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <button class="btn primary" id="pStart">پریود امروز شروع شد</button>
+          <button class="btn" id="pEnd">پایان پریود</button>
+          <button class="btn ghost" id="pEdit">ویرایش تاریخ شروع</button>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>ثبت علائم امروز</h2></div>
+      <div class="card">
+        <div class="sym-grid">
+          ${symOptions.map((s) => `<button class="sym" data-sym="${s}" aria-pressed="${S.period.symptoms.includes(s)}">${s}</button>`).join("")}
+        </div>
+        <button class="btn sm" style="margin-top:10px" id="pSaveSym">ذخیره علائم</button>
+      </div>
+
+      <div class="sec-h"><h2>تقویم چرخه</h2><button class="more" onclick="__go('calendar')">تقویم کامل ←</button></div>
+      <div class="card">
+        ${(() => { const j = g2j(new Date()); return `<div class="cal-head"><b style="font-size:12.5px">${J_MONTHS[j.jm - 1]} ${fa(j.jy)}</b><span class="muted">امروز: ${fmtFa(today())}</span></div>${monthGrid(j.jy, j.jm, { cycle: true })}`; })()}
+        <div class="row" style="margin-top:12px;flex-wrap:wrap">
+          <span class="pill crit">قاعدگی ثبت‌شده</span>
+          <span class="pill acc">پیش‌بینی پریود</span>
+          <span class="pill ok">تخمک‌گذاری</span>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>تنظیمات چرخه</h2></div>
+      <div class="card">
+        <div class="two" style="gap:10px;align-items:flex-start">
+          <label class="field" style="flex:1"><span>طول چرخه (روز)</span><input class="inp" type="number" min="20" max="45" id="pLen" value="${S.period.cycleLen}" /></label>
+          <label class="field" style="flex:1"><span>طول خونریزی (روز)</span><input class="inp" type="number" min="2" max="10" id="pDur" value="${S.period.periodLen}" /></label>
+        </div>
+        <div class="switch-row"><div class="t"><b>یادآوری ۳ روز قبل</b><span>اعلان برای آماده‌شدن</span></div>
+          <button class="switch" data-alert="before" role="switch" aria-checked="${S.period.alerts.before}"></button></div>
+        <div class="switch-row"><div class="t"><b>یادآوری در طول پریود</b><span>مراقبت و استراحت</span></div>
+          <button class="switch" data-alert="during" role="switch" aria-checked="${S.period.alerts.during}"></button></div>
+        <div class="switch-row"><div class="t"><b>گزارش پایان پریود</b><span>خلاصه چرخه و علائم</span></div>
+          <button class="switch" data-alert="after" role="switch" aria-checked="${S.period.alerts.after}"></button></div>
+        <button class="btn primary" style="margin-top:12px" id="pSaveSettings">ذخیره تنظیمات</button>
+      </div>
+
+      <div class="sec-h"><h2>گزارش چرخه‌ها</h2></div>
+      <div class="card">
+        ${logs.length ? logs.map((l) => `
+          <div class="kv"><b>${l.type === "start" ? "شروع پریود" : l.type === "end" ? "پایان پریود" : "ثبت علائم"} · ${fmtFa(l.date)}</b>
+          <span class="muted">${l.symptoms && l.symptoms.length ? l.symptoms.join("، ") : ""}</span></div>`).join("")
+          : `<div class="empty">هنوز رویدادی ثبت نشده است.</div>`}
+      </div>
+    `);
+
+    $("#pStart").addEventListener("click", () => { periodLog("start"); renderPeriod(); });
+    $("#pEnd").addEventListener("click", () => { periodLog("end"); renderPeriod(); });
+    $("#pEdit").addEventListener("click", () => {
+      openModal("تاریخ شروع آخرین پریود", `
+        <label class="field"><span>تاریخ شروع (شمسی)</span><input class="inp" id="pLast" value="${S.period.lastStart ? (g2j(parseISO(S.period.lastStart)).jy + "/" + g2j(parseISO(S.period.lastStart)).jm + "/" + g2j(parseISO(S.period.lastStart)).jd) : ""}" placeholder="مثلاً ۱۴۰۵/۰۹/۲۰" dir="ltr" /></label>
+        <button class="btn primary lg" style="margin-top:12px;width:100%" id="pLastSave">ذخیره</button>`);
+      $("#pLastSave").addEventListener("click", () => {
+        const pv = parseFaDate($("#pLast").value);
+        if (!pv) { toast("تاریخ را به شکل ۱۴۰۵/۰۹/۲۰ وارد کنید", "err"); return; }
+        S.period.lastStart = pv; save(); closeModal(); toast("تاریخ ثبت شد", "ok"); renderPeriod();
+      });
+    });
+    $$("[data-sym]").forEach((b) => b.addEventListener("click", () => {
+      const s = b.dataset.sym;
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+    }));
+    $("#pSaveSym").addEventListener("click", () => {
+      const chosen = $$("[data-sym]").filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.sym);
+      S.period.symptoms = chosen;
+      S.period.logs.push({ date: today(), type: "symptom", symptoms: chosen });
+      save(); toast("علائم ثبت شد", "ok"); renderPeriod();
+    });
+    $("#pSaveSettings").addEventListener("click", () => {
+      S.period.cycleLen = Math.max(20, Math.min(45, Number($("#pLen").value) || 28));
+      S.period.periodLen = Math.max(2, Math.min(10, Number($("#pDur").value) || 5));
+      save(); toast("تنظیمات چرخه ذخیره شد", "ok"); renderPeriod();
+    });
+    $$("[data-alert]").forEach((sw) => sw.addEventListener("click", () => {
+      const k = sw.dataset.alert;
+      S.period.alerts[k] = !S.period.alerts[k];
+      sw.setAttribute("aria-checked", String(S.period.alerts[k]));
+      save();
+    }));
+  }
+
+  function periodLog(type) {
+    S.period.lastStart = today();
+    S.period.logs.push({ date: today(), type, symptoms: S.period.symptoms.slice() });
+    save();
+    toast(type === "start" ? "شروع چرخه ثبت شد" : "پایان چرخه ثبت شد", "ok");
+    faceState("notifying");
+    setTimeout(() => faceState("idle"), 2200);
+  }
+
+  /* ==================== VIEW: REPORT ==================== */
+  function renderReport() {
+    const open = S.tasks.filter((x) => !x.done);
+    const done = S.tasks.filter((x) => x.done);
+    const byCat = {};
+    S.tasks.forEach((x) => { byCat[x.cat] = byCat[x.cat] || { open: 0, done: 0 }; byCat[x.cat][x.done ? "done" : "open"]++; });
+    const info = periodActive() && S.period.lastStart ? cycleInfo(today()) : null;
+
+    setView(`
+      <h1 class="h-title">گزارش روز</h1>
+      <p class="h-sub">${fmtFaFull(today())}</p>
+
+      <div class="card" style="margin-top:12px">
+        <b style="font-size:13px">خلاصه دستیار</b>
+        <p class="muted" style="font-size:12.5px;margin-top:6px" id="repText">${escapeHtml(dailySummary())}</p>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm primary" id="repSpeak">خواندن با صدا</button>
+          <button class="btn sm" id="repCopy">کپی</button>
+          <button class="btn sm" id="repDown">دانلود</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:12px">
+        <div class="card">
+          <b style="font-size:13px">کارها</b>
+          <div class="kv"><b>باز</b><span>${fa(open.length)}</span></div>
+          <div class="kv"><b>انجام‌شده</b><span>${fa(done.length)}</span></div>
+          <div class="kv"><b>نرخ تکمیل</b><span>${fa(S.tasks.length ? Math.round(done.length / S.tasks.length * 100) : 0)}٪</span></div>
+        </div>
+        <div class="card">
+          <b style="font-size:13px">به تفکیک دسته</b>
+          ${Object.keys(byCat).map((id) => `<div class="kv"><b>${catById(id).name}</b><span>${fa(byCat[id].open)} باز · ${fa(byCat[id].done)} انجام</span></div>`).join("") || '<div class="empty">داده‌ای نیست</div>'}
+        </div>
+      </div>
+
+      ${info ? `<div class="sec-h"><h2>گزارش چرخه</h2></div>
+        <div class="card">
+          <div class="kv"><b>مرحله فعلی</b><span>${info.phase} (روز ${fa(info.day)})</span></div>
+          <div class="kv"><b>شروع بعدی</b><span>${fmtFa(info.nextStart)} — ${fa(info.daysToNext)} روز دیگر</span></div>
+          <div class="kv"><b>علائم ثبت‌شده</b><span>${S.period.symptoms.length ? S.period.symptoms.join("، ") : "ندارد"}</span></div>
+          <p class="muted" style="margin-top:8px">${info.daysToNext <= 3 ? "نزدیک شروع چرخه: مصرف آب، خواب کافی و مسکن در دسترس را در نظر بگیرید." : info.day <= info.periodLen ? "در روزهای قاعدگی، کارهای سنگین را جابه‌جا کنید و استراحت را جدی بگیرید." : "بین دو چرخه هستید؛ بهترین زمان برای کارهای تمرکزبر است."}</p>
+        </div>` : ""}
+    `);
+
+    const text = document.getElementById("repText").textContent;
+    $("#repSpeak").addEventListener("click", () => speak(text));
+    $("#repCopy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(text); toast("کپی شد", "ok"); }
+      catch (e) { toast("کپی ممکن نشد؛ دستی انتخاب کنید", "warn"); }
+    });
+    $("#repDown").addEventListener("click", () => {
+      const blob = new Blob(["گزارش روز — " + fmtFa(today()) + "\n\n" + text], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "report-" + today() + ".txt"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      toast("فایل دانلود شد", "ok");
+    });
+  }
+
+  /* ==================== VIEW: SUBSCRIPTION ==================== */
+  const PLANS = {
+    monthly: { name: "ماهانه", price: 2000000, first: 970000, days: 30 },
+    yearly: { name: "سالانه", price: 20000000, first: 9700000, days: 365 }
+  };
+  let chosenPlan = "monthly";
+  function renderSub() {
+    const p = PLANS[chosenPlan];
+    const first = !S.sub.usedFirstDiscount;
+    const price = first ? p.first : p.price;
+    const off = Math.round((1 - price / p.price) * 100);
+
+    setView(`
+      <h1 class="h-title">اشتراک</h1>
+      <p class="h-sub">دستیار کامل برای کار روزانه و سازمانی — پرداخت به تومان</p>
+
+      <div class="card" style="margin-top:12px">
+        <div class="kv"><b>وضعیت</b><span>${subLabel()}</span></div>
+        ${S.sub.status === "active" ? `<div class="kv"><b>پلن</b><span>${PLANS[S.sub.plan].name}</span></div>
+          <div class="kv"><b>پایان دوره</b><span>${fmtFa(S.sub.renewsAt)}</span></div>
+          <div class="kv"><b>شماره فاکتور</b><span style="direction:ltr">${S.sub.invoice || "—"}</span></div>` : ""}
+      </div>
+
+      <div class="price-hero" style="margin-top:12px">
+        ${first ? `<div class="price-old">${money(p.price)} تومان</div>` : ""}
+        <div class="price-now">${money(price)} <small>تومان${chosenPlan === "monthly" ? " / ماه" : " / سال"}</small></div>
+        ${first ? `<div class="badge-off">${fa(off)}٪ تخفیف اولین خرید</div>` : `<div class="muted">${chosenPlan === "yearly" ? "۲ ماه هدیه" : "صورتحساب ماهانه"}</div>`}
+        <div class="row" style="justify-content:center;margin-top:14px">
+          <button class="plan" data-plan="monthly" aria-pressed="${chosenPlan === "monthly"}" style="min-width:150px">
+            <b>ماهانه</b><div class="pr">${money(first ? PLANS.monthly.first : PLANS.monthly.price)}</div>
+            <div class="muted">۳۰ روز</div>
+          </button>
+          <button class="plan" data-plan="yearly" aria-pressed="${chosenPlan === "yearly"}" style="min-width:150px">
+            <b>سالانه</b><div class="pr">${money(first ? PLANS.yearly.first : PLANS.yearly.price)}</div>
+            <div class="muted">۳۶۵ روز · ۲ ماه هدیه</div>
+          </button>
+        </div>
+        <button class="btn primary lg" id="checkoutBtn" style="margin-top:16px;width:100%">${S.sub.status === "active" ? "تمدید اشتراک" : "فعال‌سازی اشتراک"}</button>
+        <div class="muted" style="margin-top:8px">پرداخت امن · قابل لغو در هر زمان · این نسخه از درگاه آزمایشی استفاده می‌کند</div>
+      </div>
+
+      <div class="sec-h"><h2>چه چیزی شامل می‌شود</h2></div>
+      <div class="card">
+        <ul class="feature-list">
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> دستیار نامحدود برای کارها، دسته‌بندی خودکار و گزارش‌های روزانه</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> دستیار صوتی با صدای زنانه یا مردانه</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> مدیریت چرخه قاعدگی (حساب شخصی بانوان) با گزارش ماهانه</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> فضای سازمانی، نقش‌ها و مدیریت اعضا (در بک‌اند آماده است)</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> کلید تخفیف اولین خرید به‌صورت خودکار</li>
+        </ul>
+      </div>
+
+      ${S.sub.status === "active" ? `<button class="btn danger" id="cancelSub" style="margin-top:12px">لغو اشتراک</button>` : ""}
+    `);
+
+    $$("[data-plan]").forEach((b) => b.addEventListener("click", () => { chosenPlan = b.dataset.plan; renderSub(); }));
+    $("#checkoutBtn").addEventListener("click", () => startCheckout(price));
+    const c = $("#cancelSub");
+    if (c) c.addEventListener("click", () => {
+      S.sub.status = "cancelled"; S.sub.cancelledAt = today(); save();
+      toast("اشتراک لغو شد؛ تا پایان دوره فعال می‌ماند", "warn"); renderSub(); syncSubChip();
+    });
+  }
+
+  function startCheckout(price) {
+    openModal("پرداخت اشتراک", `
+      <div class="kv"><b>پلن</b><span>${PLANS[chosenPlan].name}</span></div>
+      <div class="kv"><b>مبلغ قابل پرداخت</b><span>${money(price)} تومان</span></div>
+      <label class="field"><span>نام و نام خانوادگی</span><input class="inp" id="coName" value="${escapeHtml(S.profile.name || "")}" /></label>
+      <label class="field"><span>شماره موبایل</span><input class="inp" id="coPhone" inputmode="numeric" placeholder="09121234567" /></label>
+      <label class="field"><span>کد تخفیف (اختیاری)</span><input class="inp" id="coCode" placeholder="مثلاً NOWRUZ" /></label>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary lg" style="flex:1" id="coPay">پرداخت ${money(price)} تومان</button>
+        <button class="btn" id="coCancel">انصراف</button>
+      </div>
+      <p class="muted" style="margin-top:10px">این درگاه نمونه است و مبلغی از حساب شما کم نمی‌شود. برای اتصال درگاه واقعی (زرین‌پال/آیدی‌پی) فقط کلید مرچنت لازم است.</p>
+    `);
+    $("#coCancel").addEventListener("click", closeModal);
+    $("#coPay").addEventListener("click", () => {
+      const phone = $("#coPhone").value.trim();
+      if (!/^09\d{9}$/.test(phone)) { toast("شماره موبایل معتبر نیست (مثال: 09121234567)", "err"); return; }
+      const code = $("#coCode").value.trim().toUpperCase();
+      let final = price;
+      if (code === "NOWRUZ") { final = Math.round(price * 0.9); toast("کد تخفیف ۱۰٪ اعمال شد", "ok"); }
+      closeModal();
+      openModal("درگاه پرداخت (آزمایشی)", `
+        <div style="text-align:center;padding:10px 0">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;margin:0 auto">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18"/></svg>
+          </div>
+          <p style="margin-top:10px">در حال اتصال به درگاه…</p>
+          <p class="muted">مبلغ: ${money(final)} تومان</p>
+        </div>
+        <div class="progress"><i id="payBar" style="width:8%"></i></div>
+        <button class="btn primary lg" style="width:100%;margin-top:14px" id="payOk" disabled>تأیید پرداخت</button>
+        <button class="btn" style="width:100%;margin-top:8px" id="payCancel">لغو</button>
+      `);
+      let p = 8;
+      const bar = $("#payBar");
+      const timer = setInterval(() => {
+        p = Math.min(100, p + 14);
+        if (bar) bar.style.width = p + "%";
+        if (p >= 100) { clearInterval(timer); const b = $("#payOk"); if (b) { b.disabled = false; b.textContent = "پرداخت موفق — ادامه"; } }
+      }, 220);
+      $("#payCancel").addEventListener("click", () => { clearInterval(timer); closeModal(); toast("پرداخت لغو شد", "warn"); });
+      $("#payOk").addEventListener("click", () => {
+        clearInterval(timer);
+        const inv = "PA-" + Math.floor(100000 + Math.random() * 899999);
+        S.sub = {
+          status: "active", plan: chosenPlan, startedAt: today(),
+          renewsAt: addDays(today(), PLANS[chosenPlan].days),
+          invoice: inv, usedFirstDiscount: true, trialEndsAt: null, cancelledAt: null
+        };
+        save(); syncSubChip(); closeModal();
+        openModal("پرداخت موفق", `
+          <div class="kv"><b>شماره فاکتور</b><span style="direction:ltr">${inv}</span></div>
+          <div class="kv"><b>پلن</b><span>${PLANS[chosenPlan].name}</span></div>
+          <div class="kv"><b>مبلغ</b><span>${money(final)} تومان</span></div>
+          <div class="kv"><b>معتبر تا</b><span>${fmtFa(S.sub.renewsAt)}</span></div>
+          <p class="muted" style="margin-top:10px">اشتراک شما فعال شد. از این پس همه قابلیت‌ها در دسترس است.</p>
+        `);
+        toast("اشتراک فعال شد 🎉", "ok");
+        renderSub();
+        faceState("notifying"); setTimeout(() => faceState("idle"), 2500);
+      });
+    });
+  }
+
+  function syncSubChip() {
+    try { syncUpsell(); } catch (e) {}
+    const chip = $("#subChip");
+    if (!chip) return;
+    const label = S.sub.status === "active" ? "اشتراک فعال" : S.sub.status === "trial" ? "آزمایشی" : S.sub.status === "cancelled" ? "لغو‌شده" : "بدون اشتراک";
+    chip.textContent = label;
+    chip.classList.toggle("pro", S.sub.status === "active");
+  }
+
+  /* ==================== VIEW: SETTINGS ==================== */
+  function renderSettings() {
+    setView(`
+      <h1 class="h-title">تنظیمات</h1>
+      <p class="h-sub">ظاهر، صدا، حساب و داده‌ها</p>
+
+      <div class="sec-h"><h2>ظاهر</h2></div>
+      <div class="card">
+        <div class="switch-row"><div class="t"><b>جنسیت (تعیین‌کننده تم و امکانات)</b><span>${S.profile.gender === "female" ? "زنانه — پاستیلی، با پاپیون صورتی" : "مردانه — آبی"}</span></div>
+          <div class="row">
+            <button class="btn sm" data-gender="female" aria-pressed="${S.profile.gender === "female"}">زنانه</button>
+            <button class="btn sm" data-gender="male" aria-pressed="${S.profile.gender === "male"}">مردانه</button>
+          </div>
+        </div>
+        <div class="switch-row"><div class="t"><b>تم</b><span>روشن، تیره یا مطابق سیستم</span></div>
+          <div class="row">
+            <button class="btn sm" data-theme="auto" aria-pressed="${S.settings.theme === "auto"}">خودکار</button>
+            <button class="btn sm" data-theme="light" aria-pressed="${S.settings.theme === "light"}">روشن</button>
+            <button class="btn sm" data-theme="dark" aria-pressed="${S.settings.theme === "dark"}">تیره</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>دستیار صوتی</h2></div>
+      <div class="card">
+        <div class="switch-row"><div class="t"><b>صدای دستیار</b><span>برای حساب بانوان زنانه و برای آقایان مردانه پیشنهاد می‌شود</span></div>
+          <div class="row">
+            <button class="btn sm" data-voice="female" aria-pressed="${S.profile.voiceGender === "female"}">زنانه</button>
+            <button class="btn sm" data-voice="male" aria-pressed="${S.profile.voiceGender === "male"}">مردانه</button>
+            <button class="btn sm" data-voice="auto" aria-pressed="${S.profile.voiceGender === "auto"}">خودکار</button>
+          </div>
+        </div>
+        <div class="switch-row"><div class="t"><b>پخش خودکار پاسخ</b><span>دستیار پاسخ‌ها را با صدا بخواند</span></div>
+          <button class="switch" id="swAuto" role="switch" aria-checked="${S.settings.autoplay}"></button></div>
+        <div class="switch-row"><div class="t"><b>صدا</b><span>اگر مرورگر صدای فارسی نداشته باشد، فقط متن نمایش داده می‌شود</span></div>
+          <button class="switch" id="swSound" role="switch" aria-checked="${S.settings.sound}"></button></div>
+        <div class="switch-row"><div class="t"><b>حالت گفتگو</b><span>بعد از هر جواب، میکروفن خودکار باز می‌شود</span></div>
+          <button class="switch" id="swConv" role="switch" aria-checked="${S.settings.conversation}"></button></div>
+        <label class="field"><span>سرعت گفتار</span>
+          <input class="inp" type="range" min="0.7" max="1.3" step="0.05" id="rate" value="${S.profile.voiceRate}" /></label>
+        <div class="row">
+          <button class="btn sm" id="voiceTest">شنیدن نمونه صدا</button>
+          <span class="muted">${faVoices().length ? fa(faVoices().length) + " صدای فارسی در این مرورگر" : "صدای فارسی در این مرورگر پیدا نشد (کروم/اج را امتحان کنید)"}</span>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>نصب برنامه</h2></div>
+      <div class="card">
+        <p class="muted" style="margin:0 0 10px">این برنامه را می‌توانی مثل یک اپ واقعی روی گوشی یا کامپیوتر نصب کنی: آیکن اختصاصی می‌گیرد، تمام‌صفحه باز می‌شود و بدون اینترنت هم اجرا می‌شود. داده‌ها روی خود دستگاه می‌مانند.</p>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <button class="btn primary" id="installBtn">نصب روی این دستگاه</button>
+          <span class="muted" id="installState">…</span>
+        </div>
+        <p class="muted" style="margin:10px 0 0;font-size:10.5px" id="iosHint" hidden>در آیفون و آیپد: Safari ▸ دکمهٔ اشتراک‌گذاری ▸ «Add to Home Screen».</p>
+      </div>
+
+      <div class="sec-h"><h2>حافظه</h2></div>
+      <div class="card">
+        <p class="muted" style="margin:0 0 10px">هر کاری که به من بسپاری و انجام نشود، می‌ماند در حافظه‌ام و خودم بعداً می‌پرسم «انجامش دادی؟»</p>
+        ${memList().length === 0 ? `<p class="muted" style="margin:0">هنوز چیزی در حافظه نیست.</p>` : `
+          <div class="muted" style="margin-bottom:8px">${fa(memOpen().length)} پیگیری باز · ${fa(memList().length - memOpen().length)} بسته‌شده</div>
+          ${memList().slice(-6).reverse().map((m) => `
+            <div class="row" style="justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
+              <div style="min-width:0"><b style="font-size:12px">${escapeHtml(m.text)}</b>
+                <div class="muted" style="font-size:10.5px">${fmtFa(m.due)} · ${m.status === "done" ? "بسته شد" : "باز"}</div></div>
+              <button class="btn sm ghost" data-memdel="${m.id}">پاک کن</button>
+            </div>`).join("")}
+          <div class="row" style="margin-top:10px"><button class="btn sm ghost" id="memClear">پاک کردن بسته‌شده‌ها</button></div>
+        `}
+      </div>
+
+      <div class="sec-h"><h2>دستیار در تلگرام</h2></div>
+      <div class="card">
+        <p class="muted" style="margin:0 0 8px">همین دستیار را می‌توانی در تلگرام هم داشته باشی تا بدون باز کردن سایت با او حرف بزنی. برای این کار یک واسط کوچک لازم است (چون سایت استاتیک نمی‌تواند پیام تلگرام دریافت کند):</p>
+        <ol class="muted" style="margin:0;padding-inline-start:18px;font-size:11.5px;line-height:2">
+          <li>در تلگرام به <b>@BotFather</b> پیام بده: <code>/newbot</code> ← یک نام و یوزرنیم بده ← توکن را کپی کن.</li>
+          <li>فایل <b>telegram-worker.js</b> را در Cloudflare Workers بساز و Deploy کن.</li>
+          <li>در تنظیمات Worker، Secret با نام <b>GEMINI_KEY</b> و مقدار کلید Gemini بگذار و یک KV با نام <b>MEM</b> وصل کن.</li>
+          <li>این آدرس را در مرورگر باز کن: <code dir="ltr">https://api.telegram.org/bot&lt;TOKEN&gt;/setWebhook?url=&lt;آدرس Worker&gt;/tg</code></li>
+          <li>در تلگرام به ربات خودت <b>/start</b> بده. تمام؛ همان دستیار، در جیبت.</li>
+        </ol>
+      </div>
+
+      <div class="sec-h"><h2>هوش مصنوعی</h2></div>
+      <div class="card">
+        <p class="muted" style="margin:0 0 10px">برای گفتگوی طبیعی مثل یک انسان، کلید یک سرویس هوش مصنوعی را وصل کن. بدون کلید هم دستیار کار می‌کند، ولی درک زبانش محدودتر است.</p>
+        <label class="field"><span>سرویس</span>
+          <select class="inp" id="aiProvider">
+            ${Object.keys(AI_PROVIDERS).map((k) => `<option value="${k}" ${S.ai.provider === k ? "selected" : ""}>${AI_PROVIDERS[k].label}</option>`).join("")}
+          </select>
+        </label>
+        <label class="field" id="aiKeyRow"><span>کلید API</span>
+          <input class="inp" id="aiKey" type="password" dir="ltr" placeholder="AIza… یا sk-…" value="${escapeHtml(S.ai.key || "")}" autocomplete="off" />
+        </label>
+        <label class="field"><span>مدل (اختیاری)</span>
+          <input class="inp" id="aiModel" dir="ltr" placeholder="${AI_PROVIDERS[S.ai.provider] ? (AI_PROVIDERS[S.ai.provider].model || "مثلاً gpt-4o-mini") : "gemini-2.0-flash"}" value="${escapeHtml(S.ai.model || "")}" />
+        </label>
+        <label class="field" id="aiBaseRow" ${S.ai.provider === "custom" ? "" : "hidden"}><span>Base URL</span>
+          <input class="inp" id="aiBase" dir="ltr" placeholder="https://…/v1" value="${escapeHtml(S.ai.baseUrl || "")}" />
+        </label>
+        <div class="row" style="margin-top:6px;flex-wrap:wrap">
+          <button class="btn primary" id="aiSave">ذخیره اتصال</button>
+          <button class="btn" id="aiTest">تست اتصال</button>
+          <span class="grow"></span>
+          <span class="pill ${aiReady() ? "ok" : ""}" id="aiState">${aiReady() ? "متصل" : "مغز داخلی"}</span>
+        </div>
+        <div class="box" style="margin-top:10px;font-size:11.5px;line-height:1.9">اگر در ایران هستی: سرویس <b>AvalAI</b> را انتخاب کن (کلید <code dir="ltr">aa-…</code> از avalai.ir) — بدون فیلترشکن کار می‌کند و پرداخت ریالی دارد. کلید Google Gemini از ایران جواب نمی‌دهد چون خود گوگل این کشور را پشتیبانی نمی‌کند.</div>
+        <p class="muted" style="margin-top:10px;font-size:10.5px">کلید فقط در همین مرورگر ذخیره می‌شود و مستقیم به سرویس سازنده می‌رود. اگر می‌خواهی سایت عمومی باشد، بهتر است کلید را در یک واسط (مثل Cloudflare Worker) بگذاری — راهنمایش را جداگانه می‌دهم.</p>
+      </div>
+
+      <div class="sec-h"><h2>حساب</h2></div>
+      <div class="card">
+        <label class="field"><span>نام نمایشی</span><input class="inp" id="setName" value="${escapeHtml(S.profile.name)}" /></label>
+        <div class="switch-row"><div class="t"><b>نوع حساب</b><span>${S.profile.accountType === "personal" ? "شخصی — مدیر چرخه غیرفعال نمی‌شود" : "سازمانی — داده شخصی نمایش داده نمی‌شود"}</span></div>
+          <div class="row">
+            <button class="btn sm" data-acct="personal" aria-pressed="${S.profile.accountType === "personal"}">شخصی</button>
+            <button class="btn sm" data-acct="org" aria-pressed="${S.profile.accountType === "org"}">سازمانی</button>
+          </div>
+        </div>
+        ${S.profile.gender === "female" ? `
+        <div class="switch-row"><div class="t"><b>مدیریت چرخه قاعدگی</b><span>${S.profile.accountType === "org" ? "در حساب سازمانی غیرفعال است؛ برای استفاده، حساب شخصی را انتخاب کنید" : "تقویم، پیش‌بینی و یادآوری‌های چرخه"}</span></div>
+          <button class="switch" id="swPeriod" role="switch" aria-checked="${S.period.enabled && S.profile.accountType === "personal"}" ${S.profile.accountType === "org" ? "disabled" : ""}></button>
+        </div>` : `<div class="muted">مدیریت چرخه برای حساب بانوان است و در حساب شما نمایش داده نمی‌شود.</div>`}
+        <button class="btn primary" style="margin-top:12px" id="saveProfile">ذخیره تغییرات</button>
+      </div>
+
+      <div class="sec-h"><h2>چیزهایی که یاد گرفته‌ام</h2></div>
+      <div class="card">
+        ${(S.rules || []).length ? (S.rules).map((r, i) => `
+          <div class="kv"><b>«${escapeHtml(r.pat)}» ← دسته ${catById(r.cat).name}</b>
+            <button class="btn sm ghost" data-delrule="${i}">حذف</button></div>`).join("")
+          : '<div class="empty">هنوز قاعده‌ای یاد نگرفته‌ام. در گفتگو بنویسید: «همیشه فاکتور را در دسته مالی بگذار».</div>'}
+      </div>
+
+      <div class="sec-h"><h2>داده‌ها</h2></div>
+      <div class="card">
+        <div class="row">
+          <button class="btn" id="exportData">دریافت نسخه پشتیبان (JSON)</button>
+          <button class="btn danger" id="resetData">پاک‌کردن همه داده‌ها</button>
+        </div>
+        <p class="muted" style="margin-top:8px">همه داده‌ها فقط در همین مرورگر ذخیره می‌شوند. در نسخه سروری، حساب کاربری و همگام‌سازی بین دستگاه‌ها اضافه می‌شود.</p>
+      </div>
+    `);
+
+    $$("#view [data-gender]").forEach((b) => b.addEventListener("click", () => {
+      S.profile.gender = b.dataset.gender;
+      if (S.profile.gender === "male") S.period.enabled = false;
+      save(); applyTheme(); syncNav(); renderSettings(); toast("تم و امکانات به‌روزرسانی شد", "ok");
+    }));
+    $$("[data-theme]").forEach((b) => b.addEventListener("click", () => { S.settings.theme = b.dataset.theme; save(); applyTheme(); renderSettings(); }));
+    $$("[data-voice]").forEach((b) => b.addEventListener("click", () => { S.profile.voiceGender = b.dataset.voice; save(); renderSettings(); toast("صدای دستیار تغییر کرد", "ok"); speak("سلام، من دستیار شما هستم."); }));
+    $$("#view [data-acct]").forEach((b) => b.addEventListener("click", () => {
+      S.profile.accountType = b.dataset.acct;
+      save(); syncNav(); renderSettings();
+      toast(S.profile.accountType === "org" ? "حساب سازمانی: داده شخصی مخفی شد" : "حساب شخصی انتخاب شد", "ok");
+    }));
+    $("#swAuto").addEventListener("click", () => { S.settings.autoplay = !S.settings.autoplay; save(); $("#swAuto").setAttribute("aria-checked", String(S.settings.autoplay)); });
+    $("#swSound").addEventListener("click", () => { S.settings.sound = !S.settings.sound; save(); $("#swSound").setAttribute("aria-checked", String(S.settings.sound)); });
+    $("#rate").addEventListener("change", () => { S.profile.voiceRate = Number($("#rate").value); save(); toast("سرعت گفتار ذخیره شد"); });
+    const swConv = $("#swConv");
+    if (swConv) swConv.addEventListener("click", () => { S.settings.conversation = !S.settings.conversation; save(); swConv.setAttribute("aria-checked", String(S.settings.conversation)); });
+    const vt = $("#voiceTest");
+    if (vt) vt.addEventListener("click", () => speak("سلام، من دستیار تو هستم. هر کاری داشتی بگو تا انجامش بدهم."));
+    const ap = $("#aiProvider");
+    if (ap) ap.addEventListener("change", () => {
+      S.ai.provider = ap.value; save();
+      const baseRow = $("#aiBaseRow"); if (baseRow) baseRow.hidden = ap.value !== "custom";
+      renderSettings();
+    });
+    const instBtn = $("#installBtn"), instState = $("#installState"), iosHint = $("#iosHint");
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    if (iosHint) iosHint.hidden = !isIOS;
+    if (instState) {
+      instState.textContent = standalone ? "نصب است — از همین آیکن بازش کن"
+        : window.__installPrompt ? "آمادهٔ نصب"
+        : isIOS ? "از منوی Safari نصب کن"
+        : "اگر دکمه کار نکرد، از منوی مرورگر «Install app» را بزن";
+    }
+    if (instBtn) {
+      if (standalone) { instBtn.textContent = "نصب شده ✓"; instBtn.disabled = true; }
+      instBtn.addEventListener("click", async () => {
+        const pr = window.__installPrompt;
+        if (!pr) { toast("مرورگر دکمهٔ نصب نداد؛ از منوی مرورگر «Install app / Add to Home screen» استفاده کن", "warn"); return; }
+        try { pr.prompt(); } catch (e) {}
+        const r = await (pr.userChoice || Promise.resolve({})).catch(() => ({}));
+        window.__installPrompt = null;
+        toast(r && r.outcome === "accepted" ? "در حال نصب دستیار…" : "نصب لغو شد", r && r.outcome === "accepted" ? "ok" : "warn");
+        refresh();
+      });
+    }
+    $$("[data-memdel]").forEach((b) => b.addEventListener("click", () => { memForget(b.dataset.memdel); toast("از حافظه پاک شد"); }));
+    const memClear = $("#memClear");
+    if (memClear) memClear.addEventListener("click", () => { memClearClosed(); toast("حافظهٔ بسته‌شده پاک شد"); });
+    const aiSave = $("#aiSave");
+    if (aiSave) aiSave.addEventListener("click", () => {
+      S.ai.key = ($("#aiKey") || {}).value ? $("#aiKey").value.trim() : S.ai.key;
+      S.ai.model = (($("#aiModel") || {}).value || "").trim();
+      if ($("#aiBase")) S.ai.baseUrl = $("#aiBase").value.trim();
+      save(); renderSettings();
+      toast(aiReady() ? "اتصال هوش مصنوعی ذخیره شد" : "کلید یا مدل خالی است؛ مغز داخلی فعال می‌ماند", aiReady() ? "ok" : "warn");
+    });
+    const aiTest = $("#aiTest");
+    if (aiTest) aiTest.addEventListener("click", async () => {
+      if (!aiReady()) { toast("اول سرویس و کلید را وارد و ذخیره کن", "warn"); return; }
+      aiTest.disabled = true; aiTest.textContent = "در حال تست…";
+      try {
+        const r = await callAI("سلام، فقط بگو سلام");
+        S.ai.lastCheck = today(); save();
+        toast("اتصال برقرار است: " + (r.say || "پاسخ دریافت شد").slice(0, 60), "ok");
+      } catch (e) {
+        toast("تست ناموفق: " + String(e.message || e).slice(0, 90), "err");
+      } finally { aiTest.disabled = false; aiTest.textContent = "تست اتصال"; renderSettings(); }
+    });
+    const swP = $("#swPeriod");
+    if (swP) swP.addEventListener("click", () => {
+      if (S.profile.accountType === "org") { toast("برای بخش چرخه، حساب باید شخصی باشد", "warn"); return; }
+      S.period.enabled = !S.period.enabled; save(); syncNav();
+      swP.setAttribute("aria-checked", String(S.period.enabled));
+      toast(S.period.enabled ? "مدیریت چرخه فعال شد" : "مدیریت چرخه خاموش شد", S.period.enabled ? "ok" : "warn");
+    });
+    $("#saveProfile").addEventListener("click", () => {
+      S.profile.name = $("#setName").value.trim() || S.profile.name;
+      save(); toast("پروفایل ذخیره شد", "ok"); renderSettings();
+    });
+    $$("#view [data-delrule]").forEach((btn) => btn.addEventListener("click", () => {
+      S.rules.splice(Number(btn.dataset.delrule), 1); save(); renderSettings(); toast("قاعده حذف شد");
+    }));
+    $("#exportData").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "assistant-backup.json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      toast("نسخه پشتیبان دانلود شد", "ok");
+    });
+    $("#resetData").addEventListener("click", () => {
+      openModal("پاک‌کردن همه داده‌ها", `
+        <p>همه کارها، تنظیمات و اطلاعات چرخه پاک می‌شود. این کار قابل بازگشت نیست.</p>
+        <div class="row" style="margin-top:12px">
+          <button class="btn danger" id="resetYes">بله، پاک کن</button>
+          <button class="btn" id="resetNo">انصراف</button>
+        </div>`);
+      $("#resetYes").addEventListener("click", () => {
+        localStorage.removeItem(KEY); S = blank(); closeModal(); location.reload();
+      });
+      $("#resetNo").addEventListener("click", closeModal);
+    });
+  }
+
+  function syncNav() {
+    const p = $("#navPeriod");
+    if (p) p.hidden = !periodActive();
+  }
+
+  /* ==================== ONBOARDING ==================== */
+  const ROLES = [
+    { id: "manager", name: "مدیر شرکت", d: "تصمیم‌گیرنده و مسئول تیم" },
+    { id: "assistant", name: "دستیار مدیر", d: "پیگیری کارها و هماهنگی جلسات" },
+    { id: "employee", name: "کارمند / کارشناس", d: "انجام کارهای روزانه تیمی" },
+    { id: "freelance", name: "فریلنسر", d: "پروژه‌محور و مستقل" },
+    { id: "student", name: "دانشجو", d: "برنامه درسی و تمرکز" },
+    { id: "home", name: "خانه‌دار", d: "برنامه خانواده و خرید" }
+  ];
+  const TONES = [
+    { id: "friendly", name: "صمیمی و گرم", d: "«سلام! امروز چه کاری داریم؟»" },
+    { id: "formal", name: "رسمی و مؤدب", d: "«با احترام، برنامه امروز شما آماده است.»" },
+    { id: "brief", name: "کوتاه و مستقیم", d: "«۳ کار باز. اولویت: گزارش فروش.»" },
+    { id: "coach", name: "مشاور و انگیزشی", d: "«بیا اول سخت‌ترین کار را انجام دهیم.»" }
+  ];
+  const obOverlay = $("#onboarding");
+  let ob = {
+    i: 0, name: "", gender: "", role: "", team: "2-5", accountType: "personal",
+    workStart: "09:00", workEnd: "18:00", tone: "friendly", voiceGender: "auto",
+    periodWant: null, lastStart: "", cycleLen: 28, periodLen: 5
+  };
+
+  function obSteps() {
+    const s = ["welcome", "gender", "role"];
+    if (ob.role === "manager" || ob.role === "assistant") s.push("team");
+    s.push("account", "hours", "tone", "voice");
+    if (ob.gender === "female" && ob.accountType === "personal") s.push("period");
+    s.push("finish");
+    return s;
+  }
+
+  function startOnboarding() {
+    ob = {
+      i: 0, name: S.profile.name || "", gender: S.profile.gender === "male" ? "" : "",
+      role: "", team: "2-5", accountType: "personal", workStart: "09:00", workEnd: "18:00",
+      tone: "friendly", voiceGender: "auto", periodWant: null, lastStart: "", cycleLen: 28, periodLen: 5
+    };
+    obOverlay.hidden = false;
+    $("#app").hidden = true;
+    obRender();
+  }
+
+  function obRender() {
+    const steps = obSteps();
+    if (ob.i > steps.length - 1) ob.i = steps.length - 1;
+    const id = steps[ob.i];
+    $("#obStep").textContent = fa(ob.i + 1) + " از " + fa(steps.length);
+    $("#obBar").style.width = Math.round(((ob.i + 1) / steps.length) * 100) + "%";
+    const body = $("#obBody");
+    const nav = (canNext, nextLabel) => `
+      <div class="ob-foot">
+        ${ob.i > 0 ? '<button class="btn" id="obBack">بازگشت</button>' : ""}
+        <span class="grow"></span>
+        <button class="btn primary" id="obNext" ${canNext ? "" : "disabled"}>${nextLabel || "ادامه"}</button>
+      </div>`;
+
+    const wrap = (title, lead, inner, canNext, nextLabel) =>
+      `<div class="ob-card"><h2>${title}</h2><p class="lead">${lead}</p>${inner}${nav(canNext, nextLabel)}</div>`;
+
+    if (id === "welcome") {
+      body.innerHTML = wrap(
+        "به دستیار خوش آمدید 👋",
+        "چند سؤال کوتاه می‌پرسم تا برنامه، ظاهر و دستیار صوتی دقیقاً مطابق شما تنظیم شود. کمتر از یک دقیقه وقت می‌گیرد.",
+        `<label class="field" style="margin-top:16px"><span>چه اسمی برای شما صدا کنم؟</span>
+          <input class="inp" id="obName" placeholder="مثلاً: فاطمه" value="${escapeHtml(ob.name)}" autocomplete="given-name" /></label>
+         <p class="muted" style="margin-top:10px">اطلاعات شما فقط در همین مرورگر می‌ماند.</p>`,
+        true, "شروع کنیم"
+      );
+    } else if (id === "gender") {
+      body.innerHTML = wrap(
+        "جنسیت حساب شما",
+        "این گزینه اجباری است، چون تم رنگی، قابلیت مدیریت چرخه و صدای دستیار بر اساس آن تنظیم می‌شود.",
+        `<div class="choices two-col">
+          <button class="choice" data-obgender="female" aria-pressed="${ob.gender === "female"}">
+            <div><b>زنانه</b><span>تم پاستیلی، پاپیون صورتی، صدای زنانه، امکان مدیریت چرخه</span></div></button>
+          <button class="choice" data-obgender="male" aria-pressed="${ob.gender === "male"}">
+            <div><b>مردانه</b><span>تم آبی، صدای مردانه</span></div></button>
+        </div>
+        ${ob.gender ? "" : '<p class="muted" style="margin-top:10px;color:var(--crit)">برای ادامه، یکی از دو گزینه را انتخاب کنید.</p>'}`,
+        !!ob.gender
+      );
+    } else if (id === "role") {
+      body.innerHTML = wrap(
+        "نقش شما در کار",
+        "دستیار لحن گزارش‌ها و پیشنهادهایش را با نقش شما هماهنگ می‌کند.",
+        `<div class="choices two-col">
+          ${ROLES.map((r) => `<button class="choice" data-obrole="${r.id}" aria-pressed="${ob.role === r.id}">
+            <div><b>${r.name}</b><span>${r.d}</span></div></button>`).join("")}
+        </div>`,
+        !!ob.role
+      );
+    } else if (id === "team") {
+      body.innerHTML = wrap(
+        "اندازه تیم",
+        "برای گزارش‌های تیمی و پیشنهاد تقسیم کار استفاده می‌شود.",
+        `<div class="choices" id="obTeam">
+          ${[["1", "فقط خودم"], ["2-5", "۲ تا ۵ نفر"], ["6-20", "۶ تا ۲۰ نفر"], ["20+", "بیشتر از ۲۰ نفر"]]
+            .map(([v, n]) => `<button class="choice" data-obteam="${v}" aria-pressed="${ob.team === v}"><div><b>${n}</b></div></button>`).join("")}
+        </div>`,
+        true
+      );
+    } else if (id === "account") {
+      body.innerHTML = wrap(
+        "نوع حساب",
+        "حساب شخصی برای استفاده فردی است؛ حساب سازمانی برای تیم، نقش‌ها و جداسازی داده‌ها.",
+        `<div class="choices two-col">
+          <button class="choice" data-obacct="personal" aria-pressed="${ob.accountType === "personal"}">
+            <div><b>شخصی</b><span>کارها، گزارش روزانه و (برای بانوان) مدیریت چرخه</span></div></button>
+          <button class="choice" data-obacct="org" aria-pressed="${ob.accountType === "org"}">
+            <div><b>سازمانی</b><span>تیم، نقش‌ها و گزارش‌های سازمانی</span></div></button>
+        </div>`,
+        !!ob.accountType
+      );
+    } else if (id === "hours") {
+      body.innerHTML = wrap(
+        "ساعت کاری شما",
+        "یادآوری‌ها و گزارش روزانه در این بازه تنظیم می‌شود.",
+        `<div class="two" style="margin-top:14px">
+          <label class="field"><span>شروع</span><input class="inp" type="time" id="obWS" value="${ob.workStart}" /></label>
+          <label class="field"><span>پایان</span><input class="inp" type="time" id="obWE" value="${ob.workEnd}" /></label>
+        </div>`,
+        true
+      );
+    } else if (id === "tone") {
+      body.innerHTML = wrap(
+        "لحن دستیار",
+        "این لحن در پاسخ‌ها و گزارش‌ها رعایت می‌شود.",
+        `<div class="choices two-col">
+          ${TONES.map((t) => `<button class="choice" data-obtone="${t.id}" aria-pressed="${ob.tone === t.id}">
+            <div><b>${t.name}</b><span>${t.d}</span></div></button>`).join("")}
+        </div>`,
+        true
+      );
+    } else if (id === "voice") {
+      body.innerHTML = wrap(
+        "صدای دستیار صوتی",
+        "دستیار خلاصه روز را با این صدا می‌خواند. اگر مرورگر شما صدای فارسی نداشته باشد، متن نمایش داده می‌شود.",
+        `<div class="choices two-col">
+          <button class="choice" data-obvoice="female" aria-pressed="${ob.voiceGender === "female"}">
+            <div><b>زنانه</b><span>پیشنهاد برای حساب بانوان</span></div></button>
+          <button class="choice" data-obvoice="male" aria-pressed="${ob.voiceGender === "male"}">
+            <div><b>مردانه</b><span>پیشنهاد برای حساب آقایان</span></div></button>
+          <button class="choice" data-obvoice="auto" aria-pressed="${ob.voiceGender === "auto"}">
+            <div><b>خودکار</b><span>مطابق جنسیت حساب</span></div></button>
+        </div>`,
+        true
+      );
+    } else if (id === "period") {
+      body.innerHTML = wrap(
+        "مدیریت چرخه قاعدگی",
+        "این قابلیت فقط برای حساب شخصی بانوان در دسترس است. می‌توانید هر زمان از تنظیمات خاموشش کنید.",
+        `<div class="choices two-col">
+          <button class="choice" data-obperiod="yes" aria-pressed="${ob.periodWant === "yes"}">
+            <div><b>بله، فعال کن</b><span>تقویم، پیش‌بینی و یادآوری قبل و بعد از پریود</span></div></button>
+          <button class="choice" data-obperiod="no" aria-pressed="${ob.periodWant === "no"}">
+            <div><b>فعلاً نه</b><span>بعداً از تنظیمات قابل فعال‌سازی است</span></div></button>
+        </div>
+        <div id="obPeriodExtra" ${ob.periodWant === "yes" ? "" : "hidden"}>
+          <div class="two" style="margin-top:12px">
+            <label class="field"><span>تاریخ شروع آخرین پریود (شمسی)</span><input class="inp" id="obLast" value="${ob.lastStart}" placeholder="مثلاً ۱۴۰۵/۰۹/۲۰" dir="ltr" /></label>
+            <label class="field"><span>طول چرخه (روز)</span><input class="inp" type="number" min="20" max="45" id="obLen" value="${ob.cycleLen}" /></label>
+          </div>
+          <label class="field"><span>مدت خونریزی (روز)</span><input class="inp" type="number" min="2" max="10" id="obDur" value="${ob.periodLen}" /></label>
+          <p class="muted">اگر تاریخ را ندانید، خالی بگذارید؛ بعداً از صفحه «چرخه من» ثبت کنید.</p>
+        </div>`,
+        !!ob.periodWant
+      );
+    } else {
+      const steps2 = steps.length;
+      body.innerHTML = wrap(
+        "همه‌چیز آماده است ✅",
+        "با اطلاعات زیر شروع می‌کنیم. هر زمان خواستید از صفحه تنظیمات تغییر دهید.",
+        `<div class="divider"></div>
+        <div class="kv"><b>نام</b><span>${escapeHtml(ob.name || "—")}</span></div>
+        <div class="kv"><b>جنسیت</b><span>${ob.gender === "female" ? "زنانه" : "مردانه"}</span></div>
+        <div class="kv"><b>نقش</b><span>${(ROLES.find((r) => r.id === ob.role) || {}).name || "—"}</span></div>
+        <div class="kv"><b>نوع حساب</b><span>${ob.accountType === "personal" ? "شخصی" : "سازمانی"}</span></div>
+        <div class="kv"><b>ساعت کاری</b><span dir="ltr">${ob.workStart} - ${ob.workEnd}</span></div>
+        <div class="kv"><b>لحن</b><span>${(TONES.find((t) => t.id === ob.tone) || {}).name || "—"}</span></div>
+        <div class="kv"><b>صدای دستیار</b><span>${ob.voiceGender === "auto" ? "خودکار (مطابق جنسیت)" : ob.voiceGender === "female" ? "زنانه" : "مردانه"}</span></div>
+        <div class="kv"><b>مدیریت چرخه</b><span>${ob.periodWant === "yes" ? "فعال" : "غیرفعال"}</span></div>
+        <p class="muted" style="margin-top:12px">${fa(steps2)} مرحله تکمیل شد. ۱۴ روز استفاده آزمایشی رایگان فعال می‌شود.</p>`,
+        true, "ورود به دستیار"
+      );
+    }
+
+    // bindings
+    const nm = $("#obName");
+    if (nm) nm.addEventListener("input", () => { ob.name = nm.value; });
+    $$("[data-obgender]").forEach((b) => b.addEventListener("click", () => {
+      ob.gender = b.dataset.obgender;
+      if (ob.gender === "male") ob.periodWant = null;
+      if (ob.gender === "female") ob.voiceGender = "female";
+      if (ob.gender === "male") ob.voiceGender = "male";
+      obRender();
+    }));
+    $$("[data-obrole]").forEach((b) => b.addEventListener("click", () => { ob.role = b.dataset.obrole; obRender(); }));
+    $$("[data-obteam]").forEach((b) => b.addEventListener("click", () => { ob.team = b.dataset.obteam; obRender(); }));
+    $$("[data-obacct]").forEach((b) => b.addEventListener("click", () => { ob.accountType = b.dataset.obacct; obRender(); }));
+    $$("[data-obtone]").forEach((b) => b.addEventListener("click", () => { ob.tone = b.dataset.obtone; obRender(); }));
+    $$("[data-obvoice]").forEach((b) => b.addEventListener("click", () => { ob.voiceGender = b.dataset.obvoice; obRender(); }));
+    $$("[data-obperiod]").forEach((b) => b.addEventListener("click", () => { ob.periodWant = b.dataset.obperiod; obRender(); }));
+    const ws = $("#obWS"), we = $("#obWE");
+    if (ws) ws.addEventListener("change", () => { ob.workStart = ws.value || "09:00"; });
+    if (we) we.addEventListener("change", () => { ob.workEnd = we.value || "18:00"; });
+    const obL = $("#obLast");
+    if (obL) obL.addEventListener("input", () => { ob.lastStart = obL.value; });
+    const obLen = $("#obLen");
+    if (obLen) obLen.addEventListener("input", () => { ob.cycleLen = Math.max(20, Math.min(45, Number(obLen.value) || 28)); });
+    const obDur = $("#obDur");
+    if (obDur) obDur.addEventListener("input", () => { ob.periodLen = Math.max(2, Math.min(10, Number(obDur.value) || 5)); });
+
+    const back = $("#obBack");
+    if (back) back.addEventListener("click", () => { ob.i = Math.max(0, ob.i - 1); obRender(); });
+    const next = $("#obNext");
+    if (next) next.addEventListener("click", () => {
+      if (next.hasAttribute("disabled")) return;
+      if (id === "finish") return obFinish();
+      if (id === "welcome") ob.name = ($("#obName") || {}).value || ob.name;
+      ob.i++;
+      obRender();
+    });
+    if (id === "welcome" && nm) nm.addEventListener("keydown", (e) => { if (e.key === "Enter") $("#obNext").click(); });
+  }
+
+  function obFinish() {
+    S.profile.name = ob.name.trim() || "دوست من";
+    S.profile.gender = ob.gender || "female";
+    S.profile.role = ob.role || "employee";
+    S.profile.team = ob.team;
+    S.profile.accountType = ob.accountType;
+    S.profile.workStart = ob.workStart;
+    S.profile.workEnd = ob.workEnd;
+    S.profile.tone = ob.tone;
+    S.profile.voiceGender = ob.voiceGender;
+    S.period.cycleLen = ob.cycleLen;
+    S.period.periodLen = ob.periodLen;
+    const wantsPeriod = ob.gender === "female" && ob.accountType === "personal" && ob.periodWant === "yes";
+    S.period.enabled = !!wantsPeriod;
+    if (wantsPeriod) {
+      const p = parseFaDate(ob.lastStart);
+      if (p) S.period.lastStart = p;
+    }
+    S.onboarded = true;
+    S.sub.status = "trial";
+    S.sub.trialEndsAt = addDays(today(), 14);
+    S.msgs = [];
+    save();
+    obOverlay.hidden = true;
+    $("#app").hidden = false;
+    boot2();
+    const hello = "سلام " + (S.profile.name || "دوست من") + "! من دستیار تو هستم و از امروز کارهایت را با هم می‌چینیم. " + dailySummary() + " اولین کاری که ذهنت را درگیر کرده چیست؟";
+    S.msgs = [];
+    addMessage("assistant", hello);
+    speakIfAuto(hello);
+  }
+
+  /* ==================== WIRING ==================== */
+  window.__go = (v) => go(v);
+  window.__dbg = { S: () => S, replan: () => replanDay(), smart: () => ({
+    now: new Date().toISOString(),
+    mins: S.tasks.map((t) => ({ id: t.id, d: taskMins(t), p: prioScore(t), time: t.time, due: t.due }))
+  }) };
+  window.__logPeriodToday = () => { periodLog("start"); if (currentView === "period") renderPeriod(); else renderHome(); };
+
+  const ROLE_LABEL = { manager: "مدیر شرکت", assistant: "دستیار مدیر", employee: "کارمند", freelance: "فریلنسر", student: "دانشجو", home: "خانه‌دار" };
+  function boot2() {
+    applyTheme();
+    syncNav();
+    syncSubChip();
+    $("#brandName").textContent = "دستیار";
+    $("#brandSub").textContent = (S.profile.accountType === "org" ? "فضای سازمانی" : "فضای شخصی") + (S.profile.name ? " · " + S.profile.name : "");
+    const sn = $("#sideName"), ss = $("#sideSub"), un = $("#userName"), ur = $("#userRole"), ua = $("#userAv");
+    if (sn) sn.textContent = "دستیار";
+    if (ss) ss.textContent = (S.profile.accountType === "org" ? "فضای سازمانی" : "فضای شخصی");
+    if (un) un.textContent = S.profile.name || "کاربر";
+    if (ur) ur.textContent = (ROLE_LABEL[S.profile.role] || "حساب شخصی") + " · " + (S.profile.accountType === "org" ? "سازمانی" : "شخصی");
+    if (ua) ua.textContent = (S.profile.name || "د").trim().charAt(0);
+    syncUpsell();
+    go("home");
+    buildNotifs();
+  }
+
+  function syncUpsell() {
+    const t = $("#upTitle"), s = $("#upSub"), b = $("#upBtn");
+    if (!t) return;
+    if (S.sub.status === "active") {
+      t.textContent = "اشتراک حرفه‌ای فعال";
+      s.textContent = "معتبر تا " + fmtFa(S.sub.renewsAt || today()) + " · همه قابلیت‌ها باز است";
+      b.textContent = "مدیریت اشتراک";
+    } else if (S.sub.status === "trial") {
+      t.textContent = "دوره آزمایشی";
+      s.textContent = fa(Math.max(0, diffDays(today(), S.sub.trialEndsAt || today()))) + " روز باقی مانده · با ۹۷۰٬۰۰۰ تومان فعال کن";
+      b.textContent = "فعال‌سازی اشتراک";
+    } else {
+      t.textContent = "اشتراک حرفه‌ای";
+      s.textContent = "ماهانه ۲٬۰۰۰٬۰۰۰ تومان · اولین خرید ۹۷۰٬۰۰۰";
+      b.textContent = "دیدن پلن‌ها";
+    }
+  }
+
+  function boot() {
+    applyTheme();
+    $$("#nav button").forEach((b) => b.addEventListener("click", () => go(b.dataset.view)));
+    $("#themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.contains("dark");
+      S.settings.theme = dark ? "light" : "dark";
+      save(); applyTheme();
+      toast(dark ? "تم روشن شد" : "تم تیره شد");
+    });
+    $("#profileBtn").addEventListener("click", () => go("settings"));
+    $("#bellBtn").addEventListener("click", () => {
+      const list = buildNotifs();
+      openModal("اعلان‌ها", list.length ? list.map((n) => `
+        <div class="kv"><b>${n.t}</b><span class="muted">${n.s}</span></div>`).join("") +
+        `<button class="btn primary lg" style="margin-top:14px;width:100%" id="bellOk">متوجه شدم</button>`
+        : `<div class="empty">اعلانی ندارید. همه‌چیز مرتب است.</div>
+           <button class="btn lg" style="margin-top:12px;width:100%" id="bellOk">بستن</button>`);
+      S.notifs = list.map((n) => ({ id: n.id, seen: true }));
+      save();
+      const pip = $("#bellPip"); if (pip) pip.hidden = true;
+      const ok = $("#bellOk");
+      if (ok) ok.addEventListener("click", closeModal);
+    });
+    try { memSync(); } catch (e) { console.warn("memSync failed", e); }
+    if (S.onboarded) {
+      $("#onboarding").hidden = true;
+      $("#app").hidden = false;
+      boot2();
+      if (S.msgs.length === 0) {
+        const hello = "سلام " + (S.profile.name || "دوست من") + "! " + dailySummary() + " از کجا شروع کنیم؟";
+        addMessage("assistant", hello);
+      }
+      setTimeout(() => { try { askMemory(); } catch (e) { console.warn("askMemory failed", e); } }, 1300);
+    } else {
+      startOnboarding();
+    }
+    // نصب‌پذیری: Service Worker + گرفتن رخداد نصب
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.__installPrompt = e; });
+    window.addEventListener("appinstalled", () => {
+      window.__installPrompt = null;
+      try { toast("دستیار نصب شد ✓ از آیکن روی صفحه بازش کن"); } catch (e) {}
+    });
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+      navigator.serviceWorker.register("sw.js").then(() => {
+        window.__swReady = true;
+      }).catch((e) => console.warn("sw register failed", e));
+    }
+
+    // آنلاک صدا با اولین لمس/کلید (سیاست مرورگرها)
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) => {
+      document.addEventListener(ev, () => unlockAudio(), { once: true, passive: true });
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); stopListening(); } });
+    const su = $("#sideUser");
+    if (su) su.addEventListener("click", () => go("settings"));
+    const ub = $("#upBtn");
+    if (ub) ub.addEventListener("click", () => go("sub"));
+    const lc = $("#listenCancel");
+    if (lc) lc.addEventListener("click", () => stopListening());
+    const ls = $("#listenSend");
+    if (ls) ls.addEventListener("click", () => listenSendNow());
+    if (S.onboarded) { S.meta.lastVisit = today(); save(); }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

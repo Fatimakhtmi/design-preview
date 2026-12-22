@@ -1,0 +1,22 @@
+{
+  "name": "دستیار — دستیار شخصی هوشمند فارسی",
+  "short_name": "دستیار",
+  "description": "دستیار شخصی فارسی‌زبان: ثبت و برنامه‌ریزی کارها، تقویم شمسی، گفتگو و خواندن با صدا، بازچینش خودکار روز و پیگیری کارهای عقب‌افتاده.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "id": "dastyar-personal-assistant",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f7f3ff",
+  "theme_color": "#8b6bff",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
